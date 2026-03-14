@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Security Management Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .bg-security-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        .sidebar-bg {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .card-bg {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+        }
+        .hover-glow:hover {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+        .status-online { background-color: rgba(34, 197, 94, 0.2); color: #22c55e; }
+        .status-warning { background-color: rgba(251, 146, 60, 0.2); color: #fb923c; }
+        .status-critical { background-color: rgba(239, 68, 68, 0.2); color: #ef4444; }
+        .status-offline { background-color: rgba(107, 114, 128, 0.2); color: #6b7280; }
+        .severity-low { background-color: rgba(34, 197, 94, 0.2); color: #22c55e; }
+        .severity-medium { background-color: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+        .severity-high { background-color: rgba(251, 146, 60, 0.2); color: #fb923c; }
+        .severity-critical { background-color: rgba(239, 68, 68, 0.2); color: #ef4444; }
+    </style>
+</head>
+<body class="bg-security-gradient text-white">
+    <!-- Sidebar -->
+    <div class="sidebar-bg fixed left-0 top-0 h-full w-64 z-10">
+        <div class="flex flex-col h-full">
+            <!-- Logo -->
+            <div class="flex items-center justify-center h-16 border-b border-gray-700">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                        <i class="fas fa-shield-alt text-white"></i>
+                    </div>
+                    <span class="text-lg font-semibold">CloudSec</span>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 px-4 py-6">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#dashboard" class="nav-link flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-blue-600 rounded-lg transition duration-200 active">
+                            <i class="fas fa-tachometer-alt mr-3"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#threats" class="nav-link flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-blue-600 rounded-lg transition duration-200">
+                            <i class="fas fa-exclamation-triangle mr-3"></i>
+                            Threat Monitoring
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#alerts" class="nav-link flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-blue-600 rounded-lg transition duration-200">
+                            <i class="fas fa-bell mr-3"></i>
+                            Alerts
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#logs" class="nav-link flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-blue-600 rounded-lg transition duration-200">
+                            <i class="fas fa-list mr-3"></i>
+                            Logs
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#users" class="nav-link flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-blue-600 rounded-lg transition duration-200">
+                            <i class="fas fa-users mr-3"></i>
+                            Users
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#settings" class="nav-link flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-blue-600 rounded-lg transition duration-200">
+                            <i class="fas fa-cog mr-3"></i>
+                            Settings
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- User Info -->
+            <div class="border-t border-gray-700 p-4">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-user text-white"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium">Admin User</p>
+                        <p class="text-xs text-gray-400">Administrator</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="ml-64">
+        <!-- Top Navigation -->
+        <header class="bg-gray-900 border-b border-gray-700 px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-semibold">Security Dashboard</h1>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <!-- Search -->
+                    <div class="relative">
+                        <input type="text" placeholder="Search..." class="bg-gray-800 text-white rounded-lg px-4 py-2 pl-10 w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                    </div>
+
+                    <!-- Notifications -->
+                    <button class="relative p-2 text-gray-400 hover:text-white">
+                        <i class="fas fa-bell text-xl"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                    </button>
+
+                    <!-- Profile -->
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <span class="text-sm">Admin</span>
+                    </div>
+
+                    <!-- Logout -->
+                    <a href="{{ url_for('logout') }}" class="text-gray-400 hover:text-white">
+                        <i class="fas fa-sign-out-alt text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <main class="p-6">
+            <!-- DASHBOARD SECTION (default) -->
+            <section id="dashboard-section">
+                <!-- Summary Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="card-bg rounded-lg p-6 hover-glow">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 text-sm">Security Score</p>
+                                <p class="text-2xl font-bold text-green-400" id="security-score">85%</p>
+                            </div>
+                            <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-shield-alt text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-bg rounded-lg p-6 hover-glow">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 text-sm">Total Threats</p>
+                                <p class="text-2xl font-bold text-red-400" id="total-threats">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-exclamation-triangle text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-bg rounded-lg p-6 hover-glow">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 text-sm">Active Alerts</p>
+                                <p class="text-2xl font-bold text-yellow-400" id="active-alerts">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-yellow-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-bell text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-bg rounded-lg p-6 hover-glow">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 text-sm">Protected Servers</p>
+                                <p class="text-2xl font-bold text-blue-400" id="protected-servers">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-server text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- Attacks Chart -->
+                    <div class="card-bg rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4">Daily Attack Statistics</h3>
+                        <canvas id="attacksChart" width="400" height="200"></canvas>
+                    </div>
+
+                    <!-- Threat Types Chart -->
+                    <div class="card-bg rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4">Threat Distribution</h3>
+                        <canvas id="threatTypesChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!-- System Health Chart -->
+                <div class="card-bg rounded-lg p-6 mb-8">
+                    <h3 class="text-lg font-semibold mb-4">System Health Overview</h3>
+                    <canvas id="systemHealthChart" width="400" height="100"></canvas>
+                </div>
+
+                <!-- Tables Row -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Recent Threats -->
+                    <div class="card-bg rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4">Recent Threats</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-gray-700">
+                                        <th class="text-left py-2">Threat</th>
+                                        <th class="text-left py-2">Level</th>
+                                        <th class="text-left py-2">Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="threats-table">
+                                    <!-- Threats will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Security Logs -->
+                    <div class="card-bg rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4">Security Events</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-gray-700">
+                                        <th class="text-left py-2">Event</th>
+                                        <th class="text-left py-2">Severity</th>
+                                        <th class="text-left py-2">Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="logs-table">
+                                    <!-- Logs will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Status -->
+                <div class="card-bg rounded-lg p-6 mt-6">
+                    <h3 class="text-lg font-semibold mb-4">Server Status</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="system-status">
+                        <!-- Systems will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- THREAT MONITORING SECTION -->
+            <section id="threats-section" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Live Threat Activity Dashboard -->
+                    <div class="card-bg rounded-lg p-6 lg:col-span-2">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold">Live Threat Activity</h3>
+                            <span class="text-xs text-gray-400">Auto-refreshes every 30 seconds</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-gray-700">
+                                        <th class="text-left py-2">Threat</th>
+                                        <th class="text-left py-2">Type</th>
+                                        <th class="text-left py-2">Risk</th>
+                                        <th class="text-left py-2">Source IP</th>
+                                        <th class="text-left py-2">Detected</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="live-threats-table">
+                                    <!-- Live threats loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Malware Detection Status -->
+                    <div class="card-bg rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4">Malware Detection Status</h3>
+                        <div class="space-y-4 text-sm" id="malware-status">
+                            <!-- Malware status cards -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suspicious IP Detection + Real-time Monitoring -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="card-bg rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4">Suspicious IP Addresses</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-gray-700">
+                                        <th class="text-left py-2">IP Address</th>
+                                        <th class="text-left py-2">Total Threats</th>
+                                        <th class="text-left py-2">Last Seen</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="suspicious-ip-table">
+                                    <!-- Suspicious IPs loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card-bg rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4">Real-time Monitoring</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-gray-700">
+                                        <th class="text-left py-2">Time</th>
+                                        <th class="text-left py-2">Event</th>
+                                        <th class="text-left py-2">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="realtime-monitoring-table">
+                                    <!-- Simple real-time events (mocked) -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ALERTS SECTION -->
+            <section id="alerts-section" class="hidden space-y-6">
+                <div class="card-bg rounded-lg p-6">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
+                        <h3 class="text-lg font-semibold">Security Alerts</h3>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <select id="alert-severity-filter" class="bg-gray-800 text-white text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="all">All Severities</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="critical">Critical</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-gray-700">
+                                    <th class="text-left py-2">Title</th>
+                                    <th class="text-left py-2">Severity</th>
+                                    <th class="text-left py-2">Time</th>
+                                    <th class="text-left py-2">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="alerts-table">
+                                <!-- Alerts loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LOGS SECTION -->
+            <section id="logs-section" class="hidden space-y-6">
+                <div class="card-bg rounded-lg p-6">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
+                        <h3 class="text-lg font-semibold">System & Security Logs</h3>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <input id="logs-search" type="text" placeholder="Search logs..." class="bg-gray-800 text-white text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <select id="logs-severity-filter" class="bg-gray-800 text-white text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="all">All Severities</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="critical">Critical</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-gray-700">
+                                    <th class="text-left py-2">Event</th>
+                                    <th class="text-left py-2">Severity</th>
+                                    <th class="text-left py-2">Description</th>
+                                    <th class="text-left py-2">Time</th>
+                                    <th class="text-left py-2">Source IP</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logs-full-table">
+                                <!-- Logs loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- USERS SECTION -->
+            <section id="users-section" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Users List -->
+                    <div class="card-bg rounded-lg p-6 lg:col-span-2">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold">Registered Users</h3>
+                            <span class="text-xs text-gray-400">UI only (no backend actions)</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-gray-700">
+                                        <th class="text-left py-2">Username</th>
+                                        <th class="text-left py-2">Role</th>
+                                        <th class="text-left py-2">Status</th>
+                                        <th class="text-left py-2">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-table">
+                                    <!-- Users loaded or mocked here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- User Management Panel -->
+                    <div class="space-y-6">
+                        <div class="card-bg rounded-lg p-6">
+                            <h3 class="text-lg font-semibold mb-4">Add New User</h3>
+                            <form class="space-y-4" id="add-user-form">
+                                <div>
+                                    <label class="block text-sm text-gray-300 mb-1">Username</label>
+                                    <input type="text" class="w-full bg-gray-800 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-gray-300 mb-1">Role</label>
+                                    <select class="w-full bg-gray-800 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option value="admin">Admin</option>
+                                        <option value="user">User</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-gray-300 mb-1">Password</label>
+                                    <input type="password" class="w-full bg-gray-800 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                                </div>
+                                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 rounded-lg">
+                                    Add User (UI only)
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="card-bg rounded-lg p-6">
+                            <h3 class="text-lg font-semibold mb-4">Account Actions</h3>
+                            <ul class="space-y-3 text-sm">
+                                <li>• Enable / Disable account</li>
+                                <li>• Change password</li>
+                                <li>• Delete user</li>
+                                <li>• View login activity</li>
+                            </ul>
+                            <p class="mt-3 text-xs text-gray-400">These controls are placeholders for future backend integration.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS SECTION -->
+            <section id="settings-section" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Account Settings -->
+                    <div class="card-bg rounded-lg p-6 space-y-4">
+                        <h3 class="text-lg font-semibold mb-2">Account Settings</h3>
+                        <div>
+                            <label class="block text-sm text-gray-300 mb-1">Display Name</label>
+                            <input type="text" class="w-full bg-gray-800 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Admin User">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-300 mb-1">Email</label>
+                            <input type="email" class="w-full bg-gray-800 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="admin@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-300 mb-1">Change Password</label>
+                            <input type="password" class="w-full bg-gray-800 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="New password">
+                        </div>
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg">
+                            Save Account Settings
+                        </button>
+                    </div>
+
+                    <!-- Theme & Notifications -->
+                    <div class="card-bg rounded-lg p-6 space-y-6">
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Appearance</h3>
+                            <div class="flex items-center justify-between bg-gray-800 rounded-lg px-4 py-3">
+                                <div>
+                                    <p class="text-sm font-medium">Dark / Light Mode</p>
+                                    <p class="text-xs text-gray-400">Toggle between dark and light themes</p>
+                                </div>
+                                <button id="theme-toggle" class="relative inline-flex h-6 w-11 items-center rounded-full bg-gray-600">
+                                    <span id="theme-toggle-knob" class="inline-block h-5 w-5 transform rounded-full bg-white translate-x-1 transition"></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Notification Preferences</h3>
+                            <div class="space-y-3 text-sm">
+                                <label class="flex items-center justify-between">
+                                    <span>Email notifications</span>
+                                    <input type="checkbox" class="form-checkbox h-4 w-4 text-blue-600" checked>
+                                </label>
+                                <label class="flex items-center justify-between">
+                                    <span>Critical alerts (SMS)</span>
+                                    <input type="checkbox" class="form-checkbox h-4 w-4 text-blue-600" checked>
+                                </label>
+                                <label class="flex items-center justify-between">
+                                    <span>Weekly security summary</span>
+                                    <input type="checkbox" class="form-checkbox h-4 w-4 text-blue-600">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Security Configuration</h3>
+                            <ul class="space-y-3 text-sm">
+                                <li class="flex items-center justify-between">
+                                    <span>Multi-factor authentication</span>
+                                    <label class="inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" class="sr-only" checked>
+                                        <div class="w-11 h-6 bg-gray-600 rounded-full peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-500">
+                                        </div>
+                                    </label>
+                                </li>
+                                <li class="flex items-center justify-between">
+                                    <span>Login anomaly detection</span>
+                                    <label class="inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" class="sr-only" checked>
+                                        <div class="w-11 h-6 bg-gray-600 rounded-full"></div>
+                                    </label>
+                                </li>
+                                <li class="flex items-center justify-between">
+                                    <span>Automatic IP blocking</span>
+                                    <label class="inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" class="sr-only" checked>
+                                        <div class="w-11 h-6 bg-gray-600 rounded-full"></div>
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Keys & Feature Toggles -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="card-bg rounded-lg p-6 space-y-4">
+                        <h3 class="text-lg font-semibold mb-2">API Key Management</h3>
+                        <div>
+                            <label class="block text-sm text-gray-300 mb-1">Current API Key</label>
+                            <div class="flex items-center gap-3">
+                                <input type="password" value="************" class="flex-1 bg-gray-800 text-white rounded-lg px-3 py-2 text-sm focus:outline-none">
+                                <button class="bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium px-3 py-2 rounded-lg">Reveal</button>
+                            </div>
+                        </div>
+                        <button class="bg-red-600 hover:bg-red-700 text-white text-sm font-medium px-4 py-2 rounded-lg">
+                            Regenerate API Key
+                        </button>
+                    </div>
+
+                    <div class="card-bg rounded-lg p-6 space-y-4">
+                        <h3 class="text-lg font-semibold mb-2">Security Features</h3>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-center justify-between">
+                                <span>Web Application Firewall</span>
+                                <button class="feature-toggle px-3 py-1 rounded-full text-xs bg-green-600">Enabled</button>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span>DDoS Protection</span>
+                                <button class="feature-toggle px-3 py-1 rounded-full text-xs bg-green-600">Enabled</button>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span>Malware Scanning</span>
+                                <button class="feature-toggle px-3 py-1 rounded-full text-xs bg-green-600">Enabled</button>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span>Data Loss Prevention</span>
+                                <button class="feature-toggle px-3 py-1 rounded-full text-xs bg-gray-600">Disabled</button>
+                            </li>
+                        </ul>
+                        <p class="mt-2 text-xs text-gray-400">Click a chip to enable / disable a feature (UI only).</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Simple light / dark mode (CSS-level)
+        (function() {
+            const storedTheme = localStorage.getItem('theme');
+            if (storedTheme === 'light') {
+                document.body.classList.add('light-mode');
+            }
+        })();
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            try {
+                const response = await fetch('/api/dashboard-data');
+                const data = await response.json();
+
+                // Update summary cards
+                document.getElementById('security-score').textContent = data.summary.security_score + '%';
+                document.getElementById('total-threats').textContent = data.summary.total_threats;
+                document.getElementById('active-alerts').textContent = data.summary.active_alerts;
+                document.getElementById('protected-servers').textContent = data.summary.protected_servers;
+
+                // Update threats table
+                const threatsTable = document.getElementById('threats-table');
+                threatsTable.innerHTML = '';
+                data.threats.forEach(threat => {
+                    const row = `
+                        <tr class="border-b border-gray-700">
+                            <td class="py-2">${threat.name}</td>
+                            <td class="py-2">
+                                <span class="px-2 py-1 rounded text-xs severity-${threat.level}">${threat.level}</span>
+                            </td>
+                            <td class="py-2 text-gray-400">${threat.time}</td>
+                        </tr>
+                    `;
+                    threatsTable.innerHTML += row;
+                });
+
+                // Update logs table
+                const logsTable = document.getElementById('logs-table');
+                logsTable.innerHTML = '';
+                data.logs.forEach(log => {
+                    const row = `
+                        <tr class="border-b border-gray-700">
+                            <td class="py-2">${log.type}</td>
+                            <td class="py-2">
+                                <span class="px-2 py-1 rounded text-xs severity-${log.severity}">${log.severity}</span>
+                            </td>
+                            <td class="py-2 text-gray-400">${log.timestamp}</td>
+                        </tr>
+                    `;
+                    logsTable.innerHTML += row;
+                });
+
+                // Update system status
+                const systemStatus = document.getElementById('system-status');
+                systemStatus.innerHTML = '';
+                data.systems.forEach(system => {
+                    const statusClass = `status-${system.status}`;
+                    const card = `
+                        <div class="card-bg rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-medium">${system.name}</h4>
+                                <span class="px-2 py-1 rounded text-xs ${statusClass}">${system.status}</span>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">CPU</span>
+                                    <span>${system.cpu}%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Memory</span>
+                                    <span>${system.memory}%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Disk</span>
+                                    <span>${system.disk}%</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    systemStatus.innerHTML += card;
+                });
+
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+            }
+        }
+
+        // Load chart data
+        async function loadChartData() {
+            try {
+                const response = await fetch('/api/chart-data');
+                const data = await response.json();
+
+                // Attacks Chart
+                const attacksCtx = document.getElementById('attacksChart').getContext('2d');
+                new Chart(attacksCtx, {
+                    type: 'line',
+                    data: data.attacks,
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: 'white'
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                ticks: { color: 'white' },
+                                grid: { color: 'rgba(255,255,255,0.1)' }
+                            },
+                            x: {
+                                ticks: { color: 'white' },
+                                grid: { color: 'rgba(255,255,255,0.1)' }
+                            }
+                        }
+                    }
+                });
+
+                // Threat Types Chart
+                const threatTypesCtx = document.getElementById('threatTypesChart').getContext('2d');
+                new Chart(threatTypesCtx, {
+                    type: 'doughnut',
+                    data: data.threat_types,
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: 'white'
+                                }
+                            }
+                        }
+                    }
+                });
+
+                // System Health Chart
+                const systemHealthCtx = document.getElementById('systemHealthChart').getContext('2d');
+                new Chart(systemHealthCtx, {
+                    type: 'bar',
+                    data: data.system_health,
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: 'white'
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                ticks: { color: 'white' },
+                                grid: { color: 'rgba(255,255,255,0.1)' }
+                            },
+                            x: {
+                                ticks: { color: 'white' },
+                                grid: { color: 'rgba(255,255,255,0.1)' }
+                            }
+                        }
+                    }
+                });
+
+            } catch (error) {
+                console.error('Error loading chart data:', error);
+            }
+        }
+
+        // Threat Monitoring data
+        async function loadThreatMonitoring() {
+            try {
+                const response = await fetch('/api/threats');
+                const data = await response.json();
+                const threats = data.threats || [];
+
+                // Live threats table
+                const liveTable = document.getElementById('live-threats-table');
+                if (liveTable) {
+                    liveTable.innerHTML = '';
+                    threats.slice(0, 15).forEach(t => {
+                        const row = `
+                            <tr class="border-b border-gray-700">
+                                <td class="py-2">${t.threat_name}</td>
+                                <td class="py-2 text-gray-300">${t.threat_type || '-'}</td>
+                                <td class="py-2">
+                                    <span class="px-2 py-1 rounded text-xs severity-${t.risk_level}">${t.risk_level}</span>
+                                </td>
+                                <td class="py-2 text-gray-300">${t.source_ip || '-'}</td>
+                                <td class="py-2 text-gray-400">${t.detected_time}</td>
+                            </tr>
+                        `;
+                        liveTable.innerHTML += row;
+                    });
+                }
+
+                // Suspicious IP detection (group by IP)
+                const suspiciousTable = document.getElementById('suspicious-ip-table');
+                if (suspiciousTable) {
+                    const ipMap = {};
+                    threats.forEach(t => {
+                        if (!t.source_ip) return;
+                        if (!ipMap[t.source_ip]) {
+                            ipMap[t.source_ip] = { count: 0, lastSeen: t.detected_time };
+                        }
+                        ipMap[t.source_ip].count += 1;
+                        ipMap[t.source_ip].lastSeen = t.detected_time;
+                    });
+
+                    const suspicious = Object.entries(ipMap)
+                        .filter(([, info]) => info.count >= 2)
+                        .sort((a, b) => b[1].count - a[1].count);
+
+                    suspiciousTable.innerHTML = '';
+                    suspicious.forEach(([ip, info]) => {
+                        const row = `
+                            <tr class="border-b border-gray-700">
+                                <td class="py-2">${ip}</td>
+                                <td class="py-2">${info.count}</td>
+                                <td class="py-2 text-gray-400">${info.lastSeen}</td>
+                            </tr>
+                        `;
+                        suspiciousTable.innerHTML += row;
+                    });
+                }
+
+                // Malware detection status
+                const malwareContainer = document.getElementById('malware-status');
+                if (malwareContainer) {
+                    const byType = {};
+                    threats.forEach(t => {
+                        const key = t.threat_type || 'Unknown';
+                        if (!byType[key]) byType[key] = 0;
+                        byType[key] += 1;
+                    });
+                    malwareContainer.innerHTML = '';
+                    Object.entries(byType).forEach(([type, count]) => {
+                        const card = `
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium">${type}</p>
+                                    <p class="text-xs text-gray-400">Detected instances</p>
+                                </div>
+                                <span class="px-2 py-1 rounded text-xs bg-purple-600">${count}</span>
+                            </div>
+                        `;
+                        malwareContainer.innerHTML += card;
+                    });
+                }
+
+                // Simple mocked real-time monitoring events
+                const realtimeTable = document.getElementById('realtime-monitoring-table');
+                if (realtimeTable) {
+                    const now = new Date();
+                    const events = [
+                        { event: 'Firewall rule update', status: 'Applied' },
+                        { event: 'Anomaly scan', status: 'Completed' },
+                        { event: 'Threat intelligence sync', status: 'In progress' }
+                    ];
+                    realtimeTable.innerHTML = '';
+                    events.forEach((e, idx) => {
+                        const time = new Date(now.getTime() - idx * 60000).toISOString().slice(11, 19);
+                        const row = `
+                            <tr class="border-b border-gray-700">
+                                <td class="py-2 text-gray-400">${time}</td>
+                                <td class="py-2">${e.event}</td>
+                                <td class="py-2 text-green-400">${e.status}</td>
+                            </tr>
+                        `;
+                        realtimeTable.innerHTML += row;
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading threat monitoring data:', error);
+            }
+        }
+
+        // Alerts data
+        async function loadAlerts() {
+            try {
+                const response = await fetch('/api/alerts');
+                const data = await response.json();
+                window.__allAlerts = data.alerts || [];
+                renderAlertsTable();
+            } catch (error) {
+                console.error('Error loading alerts:', error);
+            }
+        }
+
+        function renderAlertsTable() {
+            const table = document.getElementById('alerts-table');
+            if (!table || !window.__allAlerts) return;
+
+            const filter = (document.getElementById('alert-severity-filter') || {}).value || 'all';
+            const alerts = window.__allAlerts.filter(a => filter === 'all' || a.severity === filter);
+
+            table.innerHTML = '';
+            alerts.forEach(alert => {
+                const row = `
+                    <tr class="border-b border-gray-700">
+                        <td class="py-2">${alert.title}</td>
+                        <td class="py-2">
+                            <span class="px-2 py-1 rounded text-xs severity-${alert.severity}">${alert.severity}</span>
+                        </td>
+                        <td class="py-2 text-gray-400">${alert.created_at}</td>
+                        <td class="py-2">
+                            <button data-alert-id="${alert.id}" class="resolve-alert text-xs bg-green-600 hover:bg-green-700 px-3 py-1 rounded-lg">
+                                Mark as resolved
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                table.innerHTML += row;
+            });
+        }
+
+        // Logs (full) data
+        async function loadFullLogs() {
+            try {
+                const response = await fetch('/api/logs');
+                const data = await response.json();
+                window.__allLogs = data.logs || [];
+                renderLogsTable();
+            } catch (error) {
+                console.error('Error loading logs:', error);
+            }
+        }
+
+        function renderLogsTable() {
+            const table = document.getElementById('logs-full-table');
+            if (!table || !window.__allLogs) return;
+
+            const searchInput = document.getElementById('logs-search');
+            const severityFilter = document.getElementById('logs-severity-filter');
+            const query = (searchInput && searchInput.value.toLowerCase()) || '';
+            const sev = (severityFilter && severityFilter.value) || 'all';
+
+            const logs = window.__allLogs.filter(log => {
+                const matchesSeverity = sev === 'all' || log.severity === sev;
+                const matchesQuery = !query ||
+                    log.event_type.toLowerCase().includes(query) ||
+                    (log.description && log.description.toLowerCase().includes(query)) ||
+                    (log.source_ip && log.source_ip.toLowerCase().includes(query));
+                return matchesSeverity && matchesQuery;
+            });
+
+            table.innerHTML = '';
+            logs.forEach(log => {
+                const row = `
+                    <tr class="border-b border-gray-700">
+                        <td class="py-2">${log.event_type}</td>
+                        <td class="py-2">
+                            <span class="px-2 py-1 rounded text-xs severity-${log.severity}">${log.severity}</span>
+                        </td>
+                        <td class="py-2 text-gray-300">${log.description || '-'}</td>
+                        <td class="py-2 text-gray-400">${log.timestamp}</td>
+                        <td class="py-2 text-gray-300">${log.source_ip || '-'}</td>
+                    </tr>
+                `;
+                table.innerHTML += row;
+            });
+        }
+
+        // Simple UI-only users
+        function initUsersUI() {
+            const users = [
+                { username: 'admin', role: 'admin', status: 'Enabled' },
+                { username: 'analyst1', role: 'user', status: 'Enabled' },
+                { username: 'auditor', role: 'user', status: 'Disabled' }
+            ];
+            const table = document.getElementById('users-table');
+            if (table) {
+                table.innerHTML = '';
+                users.forEach(u => {
+                    const row = `
+                        <tr class="border-b border-gray-700">
+                            <td class="py-2">${u.username}</td>
+                            <td class="py-2 capitalize">${u.role}</td>
+                            <td class="py-2">${u.status}</td>
+                            <td class="py-2 text-xs text-gray-400">Enable / Disable / Delete</td>
+                        </tr>
+                    `;
+                    table.innerHTML += row;
+                });
+            }
+
+            const addUserForm = document.getElementById('add-user-form');
+            if (addUserForm) {
+                addUserForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('This is a UI-only form. Hook it up to backend APIs to persist users.');
+                    this.reset();
+                });
+            }
+        }
+
+        // Settings UI
+        function initSettingsUI() {
+            // Theme toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const knob = document.getElementById('theme-toggle-knob');
+            if (themeToggle && knob) {
+                const applyTheme = (theme) => {
+                    if (theme === 'light') {
+                        document.body.classList.add('light-mode');
+                        knob.classList.add('translate-x-5');
+                    } else {
+                        document.body.classList.remove('light-mode');
+                        knob.classList.remove('translate-x-5');
+                    }
+                };
+
+                const stored = localStorage.getItem('theme') || 'dark';
+                applyTheme(stored);
+
+                themeToggle.addEventListener('click', () => {
+                    const current = document.body.classList.contains('light-mode') ? 'light' : 'dark';
+                    const next = current === 'light' ? 'dark' : 'light';
+                    localStorage.setItem('theme', next);
+                    applyTheme(next);
+                });
+            }
+
+            // Security feature chips
+            document.querySelectorAll('.feature-toggle').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const isEnabled = btn.textContent.trim() === 'Enabled';
+                    if (isEnabled) {
+                        btn.textContent = 'Disabled';
+                        btn.classList.remove('bg-green-600');
+                        btn.classList.add('bg-gray-600');
+                    } else {
+                        btn.textContent = 'Enabled';
+                        btn.classList.remove('bg-gray-600');
+                        btn.classList.add('bg-green-600');
+                    }
+                });
+            });
+        }
+
+        // Section navigation
+        function showSection(section) {
+            const sections = ['dashboard', 'threats', 'alerts', 'logs', 'users', 'settings'];
+            sections.forEach(name => {
+                const el = document.getElementById(`${name}-section`);
+                if (el) {
+                    if (name === section) {
+                        el.classList.remove('hidden');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                }
+            });
+
+            // Load data for each section when shown
+            if (section === 'dashboard') {
+                loadDashboardData();
+                loadChartData();
+            } else if (section === 'threats') {
+                loadThreatMonitoring();
+            } else if (section === 'alerts') {
+                loadAlerts();
+            } else if (section === 'logs') {
+                loadFullLogs();
+            } else if (section === 'users') {
+                initUsersUI();
+            } else if (section === 'settings') {
+                initSettingsUI();
+            }
+        }
+
+        // Initialize dashboard + navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Default section
+            showSection('dashboard');
+
+            // Refresh core dashboard every 30 seconds
+            setInterval(loadDashboardData, 30000);
+
+            // Navigation highlighting + section switch
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('bg-blue-600', 'text-white'));
+                    this.classList.add('bg-blue-600', 'text-white');
+
+                    const target = this.getAttribute('href').replace('#', '');
+                    if (target === 'dashboard') {
+                        showSection('dashboard');
+                    } else if (target === 'threats') {
+                        showSection('threats');
+                    } else if (target === 'alerts') {
+                        showSection('alerts');
+                    } else if (target === 'logs') {
+                        showSection('logs');
+                    } else if (target === 'users') {
+                        showSection('users');
+                    } else if (target === 'settings') {
+                        showSection('settings');
+                    }
+                });
+            });
+
+            // Filters
+            const alertFilter = document.getElementById('alert-severity-filter');
+            if (alertFilter) {
+                alertFilter.addEventListener('change', renderAlertsTable);
+            }
+
+            const logsSearch = document.getElementById('logs-search');
+            const logsSeverity = document.getElementById('logs-severity-filter');
+            if (logsSearch) logsSearch.addEventListener('input', renderLogsTable);
+            if (logsSeverity) logsSeverity.addEventListener('change', renderLogsTable);
+        });
+    </script>
+</body>
+</html>
