@@ -50,47 +50,48 @@
             </div>
 
             <!-- Navigation -->
+             <!-- Navigation -->
             <nav class="flex-1 px-4 py-6">
                 <ul class="space-y-2">
                     <li>
-                        <a href="#dashboard" class="nav-link flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-blue-600 rounded-lg transition duration-200 active">
+                        <a href="#" onclick="showSection('dashboard')" class="nav-link flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-blue-600 rounded-lg transition duration-200 active">
                             <i class="fas fa-tachometer-alt mr-3"></i>
                             Dashboard
                         </a>
                     </li>
                     <li>
-                        <a href="#threats" class="nav-link flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-blue-600 rounded-lg transition duration-200">
+                        <a href="#" onclick="showSection('threats')" class="nav-link flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-blue-600 rounded-lg transition duration-200">
                             <i class="fas fa-exclamation-triangle mr-3"></i>
                             Threat Monitoring
                         </a>
                     </li>
                     <li>
-                        <a href="#alerts" class="nav-link flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-blue-600 rounded-lg transition duration-200">
+                        <a href="#" onclick="showSection('alerts')" class="nav-link flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-blue-600 rounded-lg transition duration-200">
                             <i class="fas fa-bell mr-3"></i>
                             Alerts
                         </a>
                     </li>
                     <li>
-                        <a href="#logs" class="nav-link flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-blue-600 rounded-lg transition duration-200">
+                        <a href="#" onclick="showSection('logs')" class="nav-link flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-blue-600 rounded-lg transition duration-200">
                             <i class="fas fa-list mr-3"></i>
                             Logs
                         </a>
                     </li>
                     <li>
-                        <a href="#users" class="nav-link flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-blue-600 rounded-lg transition duration-200">
+                        <a href="#" onclick="showSection('users')" class="nav-link flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-blue-600 rounded-lg transition duration-200">
                             <i class="fas fa-users mr-3"></i>
                             Users
                         </a>
                     </li>
                     <li>
-                        <a href="#settings" class="nav-link flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-blue-600 rounded-lg transition duration-200">
+                        <a href="#" onclick="showSection('settings')" class="nav-link flex items-center px-4 py-3 text-gray-300 hover:text-white hover:bg-blue-600 rounded-lg transition duration-200">
                             <i class="fas fa-cog mr-3"></i>
                             Settings
                         </a>
                     </li>
                 </ul>
             </nav>
-
+            
             <!-- User Info -->
             <div class="border-t border-gray-700 p-4">
                 <div class="flex items-center">
@@ -414,716 +415,1137 @@
                 </div>
             </section>
 
-            <!-- USERS SECTION -->
-            <section id="users-section" class="hidden space-y-6">
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <!-- Users List -->
-                    <div class="card-bg rounded-lg p-6 lg:col-span-2">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-lg font-semibold">Registered Users</h3>
-                            <span class="text-xs text-gray-400">UI only (no backend actions)</span>
-                        </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-sm">
-                                <thead>
-                                    <tr class="border-b border-gray-700">
-                                        <th class="text-left py-2">Username</th>
-                                        <th class="text-left py-2">Role</th>
-                                        <th class="text-left py-2">Status</th>
-                                        <th class="text-left py-2">Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="users-table">
-                                    <!-- Users loaded or mocked here -->
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+            <!-- User SECTION - REMOVED (now handled by settings.html) -->
+             <!-- USERS SECTION -->
+<section id="users-section" class="hidden space-y-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-white mb-2">User Management</h1>
+            <p class="text-gray-400">Manage system users, roles, and permissions</p>
+        </div>
 
-                    <!-- User Management Panel -->
-                    <div class="space-y-6">
-                        <div class="card-bg rounded-lg p-6">
-                            <h3 class="text-lg font-semibold mb-4">Add New User</h3>
-                            <form class="space-y-4" id="add-user-form">
-                                <div>
-                                    <label class="block text-sm text-gray-300 mb-1">Username</label>
-                                    <input type="text" class="w-full bg-gray-800 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" required>
-                                </div>
-                                <div>
-                                    <label class="block text-sm text-gray-300 mb-1">Role</label>
-                                    <select class="w-full bg-gray-800 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                        <option value="admin">Admin</option>
-                                        <option value="user">User</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-sm text-gray-300 mb-1">Password</label>
-                                    <input type="password" class="w-full bg-gray-800 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" required>
-                                </div>
-                                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 rounded-lg">
-                                    Add User (UI only)
-                                </button>
-                            </form>
-                        </div>
+        <!-- Add User Button -->
+        <div class="mb-6">
+            <button onclick="openAddUserModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition duration-150">
+                <i class="fas fa-plus mr-2"></i>Add New User
+            </button>
+        </div>
 
-                        <div class="card-bg rounded-lg p-6">
-                            <h3 class="text-lg font-semibold mb-4">Account Actions</h3>
-                            <ul class="space-y-3 text-sm">
-                                <li>• Enable / Disable account</li>
-                                <li>• Change password</li>
-                                <li>• Delete user</li>
-                                <li>• View login activity</li>
-                            </ul>
-                            <p class="mt-3 text-xs text-gray-400">These controls are placeholders for future backend integration.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SETTINGS SECTION -->
-            <section id="settings-section" class="hidden space-y-6">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <!-- Account Settings -->
-                    <div class="card-bg rounded-lg p-6 space-y-4">
-                        <h3 class="text-lg font-semibold mb-2">Account Settings</h3>
-                        <div>
-                            <label class="block text-sm text-gray-300 mb-1">Display Name</label>
-                            <input type="text" class="w-full bg-gray-800 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Admin User">
-                        </div>
-                        <div>
-                            <label class="block text-sm text-gray-300 mb-1">Email</label>
-                            <input type="email" class="w-full bg-gray-800 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="admin@example.com">
-                        </div>
-                        <div>
-                            <label class="block text-sm text-gray-300 mb-1">Change Password</label>
-                            <input type="password" class="w-full bg-gray-800 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="New password">
-                        </div>
-                        <button class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg">
-                            Save Account Settings
-                        </button>
-                    </div>
-
-                    <!-- Theme & Notifications -->
-                    <div class="card-bg rounded-lg p-6 space-y-6">
-                        <div>
-                            <h3 class="text-lg font-semibold mb-2">Appearance</h3>
-                            <div class="flex items-center justify-between bg-gray-800 rounded-lg px-4 py-3">
-                                <div>
-                                    <p class="text-sm font-medium">Dark / Light Mode</p>
-                                    <p class="text-xs text-gray-400">Toggle between dark and light themes</p>
-                                </div>
-                                <button id="theme-toggle" class="relative inline-flex h-6 w-11 items-center rounded-full bg-gray-600">
-                                    <span id="theme-toggle-knob" class="inline-block h-5 w-5 transform rounded-full bg-white translate-x-1 transition"></span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div>
-                            <h3 class="text-lg font-semibold mb-2">Notification Preferences</h3>
-                            <div class="space-y-3 text-sm">
-                                <label class="flex items-center justify-between">
-                                    <span>Email notifications</span>
-                                    <input type="checkbox" class="form-checkbox h-4 w-4 text-blue-600" checked>
-                                </label>
-                                <label class="flex items-center justify-between">
-                                    <span>Critical alerts (SMS)</span>
-                                    <input type="checkbox" class="form-checkbox h-4 w-4 text-blue-600" checked>
-                                </label>
-                                <label class="flex items-center justify-between">
-                                    <span>Weekly security summary</span>
-                                    <input type="checkbox" class="form-checkbox h-4 w-4 text-blue-600">
-                                </label>
-                            </div>
-                        </div>
-
-                        <div>
-                            <h3 class="text-lg font-semibold mb-2">Security Configuration</h3>
-                            <ul class="space-y-3 text-sm">
-                                <li class="flex items-center justify-between">
-                                    <span>Multi-factor authentication</span>
-                                    <label class="inline-flex items-center cursor-pointer">
-                                        <input type="checkbox" class="sr-only" checked>
-                                        <div class="w-11 h-6 bg-gray-600 rounded-full peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-500">
-                                        </div>
-                                    </label>
-                                </li>
-                                <li class="flex items-center justify-between">
-                                    <span>Login anomaly detection</span>
-                                    <label class="inline-flex items-center cursor-pointer">
-                                        <input type="checkbox" class="sr-only" checked>
-                                        <div class="w-11 h-6 bg-gray-600 rounded-full"></div>
-                                    </label>
-                                </li>
-                                <li class="flex items-center justify-between">
-                                    <span>Automatic IP blocking</span>
-                                    <label class="inline-flex items-center cursor-pointer">
-                                        <input type="checkbox" class="sr-only" checked>
-                                        <div class="w-11 h-6 bg-gray-600 rounded-full"></div>
-                                    </label>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- API Keys & Feature Toggles -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="card-bg rounded-lg p-6 space-y-4">
-                        <h3 class="text-lg font-semibold mb-2">API Key Management</h3>
-                        <div>
-                            <label class="block text-sm text-gray-300 mb-1">Current API Key</label>
-                            <div class="flex items-center gap-3">
-                                <input type="password" value="************" class="flex-1 bg-gray-800 text-white rounded-lg px-3 py-2 text-sm focus:outline-none">
-                                <button class="bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium px-3 py-2 rounded-lg">Reveal</button>
-                            </div>
-                        </div>
-                        <button class="bg-red-600 hover:bg-red-700 text-white text-sm font-medium px-4 py-2 rounded-lg">
-                            Regenerate API Key
-                        </button>
-                    </div>
-
-                    <div class="card-bg rounded-lg p-6 space-y-4">
-                        <h3 class="text-lg font-semibold mb-2">Security Features</h3>
-                        <ul class="space-y-3 text-sm">
-                            <li class="flex items-center justify-between">
-                                <span>Web Application Firewall</span>
-                                <button class="feature-toggle px-3 py-1 rounded-full text-xs bg-green-600">Enabled</button>
-                            </li>
-                            <li class="flex items-center justify-between">
-                                <span>DDoS Protection</span>
-                                <button class="feature-toggle px-3 py-1 rounded-full text-xs bg-green-600">Enabled</button>
-                            </li>
-                            <li class="flex items-center justify-between">
-                                <span>Malware Scanning</span>
-                                <button class="feature-toggle px-3 py-1 rounded-full text-xs bg-green-600">Enabled</button>
-                            </li>
-                            <li class="flex items-center justify-between">
-                                <span>Data Loss Prevention</span>
-                                <button class="feature-toggle px-3 py-1 rounded-full text-xs bg-gray-600">Disabled</button>
-                            </li>
-                        </ul>
-                        <p class="mt-2 text-xs text-gray-400">Click a chip to enable / disable a feature (UI only).</p>
-                    </div>
-                </div>
-            </section>
-        </main>
+        <!-- Users Table -->
+        <div class="card-bg rounded-lg overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-700">
+                    <thead class="bg-gray-800">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">User</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Email</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Role</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Last Login</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody" class="bg-gray-900 divide-y divide-gray-700">
+                        <!-- Users will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 
+    <!-- Add/Edit User Modal -->
+    <div id="userModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-gray-800">
+            <div class="mt-3">
+                <h3 class="text-lg leading-6 font-medium text-white mb-4" id="modalTitle">Add New User</h3>
+                <form id="userForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Username</label>
+                        <input type="text" id="username" name="username" required
+                               class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                        <input type="email" id="email" name="email"
+                               class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Password</label>
+                        <input type="password" id="password" name="password"
+                               class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <p class="text-xs text-gray-400 mt-1">Min 8 chars, uppercase, lowercase, digit, special char</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Role</label>
+                        <select id="role" name="role" class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="flex items-center text-gray-300">
+                            <input type="checkbox" id="is_active" name="is_active" checked class="mr-2">
+                            <span class="text-sm">Active</span>
+                        </label>
+                    </div>
+                    <div class="flex justify-end space-x-3 pt-4">
+                        <button type="button" onclick="closeUserModal()" class="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+                            Save User
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 hidden">
+        <div class="bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg">
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+</section>
+<!-- SETTINGS SECTION -->
+<section id="settings-section" class="hidden space-y-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-white mb-2">Settings</h1>
+            <p class="text-gray-400">Manage your profile, preferences, and API keys</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Profile Settings -->
+            <div class="lg:col-span-2">
+                <div class="card-bg rounded-lg p-6">
+                    <h2 class="text-xl font-semibold text-white mb-4">
+                        <i class="fas fa-user mr-2"></i>Profile Settings
+                    </h2>
+                    
+                    <form id="profileForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Username</label>
+                            <input type="text" id="settings-username" readonly
+                                   class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-gray-400">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                            <input type="email" id="settings-email" name="email"
+                                   class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Role</label>
+                            <input type="text" id="settings-role" readonly
+                                   class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-gray-400">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Member Since</label>
+                            <input type="text" id="settings-created_at" readonly
+                                   class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-gray-400">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Last Login</label>
+                            <input type="text" id="settings-last_login" readonly
+                                   class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-gray-400">
+                        </div>
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition duration-150">
+                            <i class="fas fa-save mr-2"></i>Update Profile
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Password Change -->
+                <div class="card-bg rounded-lg p-6 mt-6">
+                    <h2 class="text-xl font-semibold text-white mb-4">
+                        <i class="fas fa-lock mr-2"></i>Change Password
+                    </h2>
+                    
+                    <form id="passwordForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Current Password</label>
+                            <input type="password" id="current_password" name="current_password" required
+                                   class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">New Password</label>
+                            <input type="password" id="new_password" name="new_password" required
+                                   class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <p class="text-xs text-gray-400 mt-1">Min 8 chars, uppercase, lowercase, digit, special char</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Confirm New Password</label>
+                            <input type="password" id="confirm_password" name="confirm_password" required
+                                   class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition duration-150">
+                            <i class="fas fa-key mr-2"></i>Change Password
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Preferences -->
+                <div class="card-bg rounded-lg p-6 mt-6">
+                    <h2 class="text-xl font-semibold text-white mb-4">
+                        <i class="fas fa-palette mr-2"></i>Preferences
+                    </h2>
+                    
+                    <form id="preferencesForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Theme</label>
+                            <select id="theme" name="theme" class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Language</label>
+                            <select id="language" name="language" class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="en">English</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Timezone</label>
+                            <select id="timezone" name="timezone" class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="UTC">UTC</option>
+                                <option value="America/New_York">Eastern Time</option>
+                                <option value="America/Chicago">Central Time</option>
+                                <option value="America/Denver">Mountain Time</option>
+                                <option value="America/Los_Angeles">Pacific Time</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="flex items-center text-gray-300">
+                                <input type="checkbox" id="notifications_enabled" name="notifications_enabled" class="mr-2">
+                                <span class="text-sm">Enable email notifications</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition duration-150">
+                            <i class="fas fa-save mr-2"></i>Save Preferences
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- API Keys -->
+            <div class="lg:col-span-1">
+                <div class="card-bg rounded-lg p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-semibold text-white">
+                            <i class="fas fa-key mr-2"></i>API Keys
+                        </h2>
+                        <button onclick="openAddKeyModal()" class="text-blue-400 hover:text-blue-300">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    
+                    <div id="apiKeysList" class="space-y-3">
+                        <!-- API keys will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add API Key Modal -->
+    <div id="apiKeyModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-gray-800">
+            <div class="mt-3">
+                <h3 class="text-lg leading-6 font-medium text-white mb-4">Generate New API Key</h3>
+                <form id="apiKeyForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Key Name</label>
+                        <input type="text" id="key_name" name="key_name" required
+                               class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Expires In (days)</label>
+                        <input type="number" id="expires_days" name="expires_days" min="1" max="365"
+                               class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <p class="text-xs text-gray-400 mt-1">Leave empty for no expiration</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Permissions</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center text-gray-300">
+                                <input type="checkbox" name="permissions" value="read" checked class="mr-2">
+                                <span class="text-sm">Read Access</span>
+                            </label>
+                            <label class="flex items-center text-gray-300">
+                                <input type="checkbox" name="permissions" value="write" class="mr-2">
+                                <span class="text-sm">Write Access</span>
+                            </label>
+                            <label class="flex items-center text-gray-300">
+                                <input type="checkbox" name="permissions" value="admin" class="mr-2">
+                                <span class="text-sm">Admin Access</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="flex justify-end space-x-3 pt-4">
+                        <button type="button" onclick="closeApiKeyModal()" class="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+                            Generate Key
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- New API Key Display Modal -->
+    <div id="newKeyModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-gray-800">
+            <div class="mt-3">
+                <h3 class="text-lg leading-6 font-medium text-white mb-4">API Key Generated</h3>
+                <div class="bg-gray-700 p-3 rounded-md">
+                    <p class="text-sm text-gray-300 mb-2">Copy this key now. It won't be shown again:</p>
+                    <div class="bg-gray-900 p-2 rounded font-mono text-sm text-green-400 break-all" id="newApiKey"></div>
+                </div>
+                <div class="flex justify-end mt-4">
+                    <button onclick="copyApiKey()" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 mr-2">
+                        <i class="fas fa-copy mr-2"></i>Copy
+                    </button>
+                    <button onclick="closeNewKeyModal()" class="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        </main>
+    </div>
     <script>
-        // Simple light / dark mode (CSS-level)
-        (function() {
-            const storedTheme = localStorage.getItem('theme');
-            if (storedTheme === 'light') {
-                document.body.classList.add('light-mode');
-            }
-        })();
+        // Section switching logic
+function showSection(section) {
+    // Hide all sections
+    document.getElementById('dashboard-section').classList.add('hidden');
+    document.getElementById('threats-section').classList.add('hidden');
+    document.getElementById('alerts-section').classList.add('hidden');
+    document.getElementById('logs-section').classList.add('hidden');
+    document.getElementById('users-section').classList.add('hidden');
+    document.getElementById('settings-section').classList.add('hidden');
+    
+    // Remove active class from all nav links
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+    });
+    
+    // Show selected section
+    document.getElementById(section + '-section').classList.remove('hidden');
+    
+    // Add active class to current nav link
+    event.target.closest('.nav-link').classList.add('active');
+    
+    // Load section-specific data
+    if (section === 'dashboard') {
+        loadDashboardData();
+        loadChartData();
+    } else if (section === 'threats') {
+        loadThreatMonitoring();
+    } else if (section === 'alerts') {
+        loadAlerts();
+    } else if (section === 'logs') {
+        loadFullLogs();
+    } else if (section === 'users') {
+        loadUsers();
+    } else if (section === 'settings') {
+        loadProfile();
+        loadPreferences();
+        loadApiKeys();
+    }
+}
 
-        // Load dashboard data
-        async function loadDashboardData() {
-            try {
-                const response = await fetch('/api/dashboard-data');
-                const data = await response.json();
+// Users JavaScript (from users.html)
+let currentEditingUserId = null;
 
-                // Update summary cards
-                document.getElementById('security-score').textContent = data.summary.security_score + '%';
-                document.getElementById('total-threats').textContent = data.summary.total_threats;
-                document.getElementById('active-alerts').textContent = data.summary.active_alerts;
-                document.getElementById('protected-servers').textContent = data.summary.protected_servers;
-
-                // Update threats table
-                const threatsTable = document.getElementById('threats-table');
-                threatsTable.innerHTML = '';
-                data.threats.forEach(threat => {
-                    const row = `
-                        <tr class="border-b border-gray-700">
-                            <td class="py-2">${threat.name}</td>
-                            <td class="py-2">
-                                <span class="px-2 py-1 rounded text-xs severity-${threat.level}">${threat.level}</span>
-                            </td>
-                            <td class="py-2 text-gray-400">${threat.time}</td>
-                        </tr>
-                    `;
-                    threatsTable.innerHTML += row;
-                });
-
-                // Update logs table
-                const logsTable = document.getElementById('logs-table');
-                logsTable.innerHTML = '';
-                data.logs.forEach(log => {
-                    const row = `
-                        <tr class="border-b border-gray-700">
-                            <td class="py-2">${log.type}</td>
-                            <td class="py-2">
-                                <span class="px-2 py-1 rounded text-xs severity-${log.severity}">${log.severity}</span>
-                            </td>
-                            <td class="py-2 text-gray-400">${log.timestamp}</td>
-                        </tr>
-                    `;
-                    logsTable.innerHTML += row;
-                });
-
-                // Update system status
-                const systemStatus = document.getElementById('system-status');
-                systemStatus.innerHTML = '';
-                data.systems.forEach(system => {
-                    const statusClass = `status-${system.status}`;
-                    const card = `
-                        <div class="card-bg rounded-lg p-4">
-                            <div class="flex items-center justify-between mb-2">
-                                <h4 class="font-medium">${system.name}</h4>
-                                <span class="px-2 py-1 rounded text-xs ${statusClass}">${system.status}</span>
+function loadUsers() {
+    fetch('/api/users')
+        .then(response => response.json())
+        .then(data => {
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '';
+            
+            data.users.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 h-10 w-10">
+                                <div class="h-10 w-10 rounded-full bg-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-user text-gray-300"></i>
+                                </div>
                             </div>
-                            <div class="space-y-2 text-sm">
-                                <div class="flex justify-between">
-                                    <span class="text-gray-400">CPU</span>
-                                    <span>${system.cpu}%</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-400">Memory</span>
-                                    <span>${system.memory}%</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-400">Disk</span>
-                                    <span>${system.disk}%</span>
-                                </div>
+                            <div class="ml-4">
+                                <div class="text-sm font-medium text-white">${user.username}</div>
+                                <div class="text-sm text-gray-400">ID: ${user.id}</div>
                             </div>
                         </div>
-                    `;
-                    systemStatus.innerHTML += card;
-                });
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">${user.email || 'N/A'}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${user.role === 'admin' ? 'bg-red-800 text-red-100' : 'bg-green-800 text-green-100'}">
+                            ${user.role}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${user.is_active ? 'bg-green-800 text-green-100' : 'bg-red-800 text-red-100'}">
+                            ${user.is_active ? 'Active' : 'Inactive'}
+                        </span>
+                        ${user.locked_until ? '<div class="text-xs text-yellow-400 mt-1">Locked</div>' : ''}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                        ${user.last_login || 'Never'}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button onclick="editUser(${user.id})" class="text-blue-400 hover:text-blue-300 mr-3" title="Edit User">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="changeUserRole(${user.id})" class="text-purple-400 hover:text-purple-300 mr-3" title="Change Role">
+                            <i class="fas fa-user-tag"></i>
+                        </button>
+                        <button onclick="toggleUserStatus(${user.id})" class="text-yellow-400 hover:text-yellow-300 mr-3" title="Toggle Status">
+                            <i class="fas fa-${user.is_active ? 'pause' : 'play'}"></i>
+                        </button>
+                        <button onclick="deleteUser(${user.id})" class="text-red-400 hover:text-red-300" title="Delete User">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        })
+        .catch(error => {
+            console.error('Error loading users:', error);
+            showToast('Error loading users', 'error');
+        });
+}
 
-            } catch (error) {
-                console.error('Error loading dashboard data:', error);
+function openAddUserModal() {
+    currentEditingUserId = null;
+    document.getElementById('modalTitle').textContent = 'Add New User';
+    document.getElementById('userForm').reset();
+    document.getElementById('userModal').classList.remove('hidden');
+}
+
+function editUser(userId) {
+    currentEditingUserId = userId;
+    document.getElementById('modalTitle').textContent = 'Edit User';
+    
+    fetch('/api/users')
+        .then(response => response.json())
+        .then(data => {
+            const user = data.users.find(u => u.id === userId);
+            if (user) {
+                document.getElementById('username').value = user.username;
+                document.getElementById('email').value = user.email || '';
+                document.getElementById('role').value = user.role;
+                document.getElementById('is_active').checked = user.is_active;
+                document.getElementById('password').value = '';
+                document.getElementById('userModal').classList.remove('hidden');
             }
-        }
+        });
+}
 
-        // Load chart data
-        async function loadChartData() {
-            try {
-                const response = await fetch('/api/chart-data');
-                const data = await response.json();
+function closeUserModal() {
+    document.getElementById('userModal').classList.add('hidden');
+    document.getElementById('userForm').reset();
+    currentEditingUserId = null;
+}
 
-                // Attacks Chart
-                const attacksCtx = document.getElementById('attacksChart').getContext('2d');
-                new Chart(attacksCtx, {
-                    type: 'line',
-                    data: data.attacks,
-                    options: {
-                        responsive: true,
-                        plugins: {
-                            legend: {
-                                labels: {
-                                    color: 'white'
-                                }
-                            }
-                        },
-                        scales: {
-                            y: {
-                                ticks: { color: 'white' },
-                                grid: { color: 'rgba(255,255,255,0.1)' }
-                            },
-                            x: {
-                                ticks: { color: 'white' },
-                                grid: { color: 'rgba(255,255,255,0.1)' }
-                            }
-                        }
-                    }
-                });
+function toggleUserStatus(userId) {
+    fetch(`/api/users/${userId}/toggle-status`, { method: 'POST' })
+        .then(response => response.json())
+        .then(data => {
+            showToast(data.message);
+            loadUsers();
+        })
+        .catch(error => {
+            console.error('Error toggling user status:', error);
+            showToast('Error toggling user status', 'error');
+        });
+}
 
-                // Threat Types Chart
-                const threatTypesCtx = document.getElementById('threatTypesChart').getContext('2d');
-                new Chart(threatTypesCtx, {
-                    type: 'doughnut',
-                    data: data.threat_types,
-                    options: {
-                        responsive: true,
-                        plugins: {
-                            legend: {
-                                labels: {
-                                    color: 'white'
-                                }
-                            }
-                        }
-                    }
-                });
-
-                // System Health Chart
-                const systemHealthCtx = document.getElementById('systemHealthChart').getContext('2d');
-                new Chart(systemHealthCtx, {
-                    type: 'bar',
-                    data: data.system_health,
-                    options: {
-                        responsive: true,
-                        plugins: {
-                            legend: {
-                                labels: {
-                                    color: 'white'
-                                }
-                            }
-                        },
-                        scales: {
-                            y: {
-                                ticks: { color: 'white' },
-                                grid: { color: 'rgba(255,255,255,0.1)' }
-                            },
-                            x: {
-                                ticks: { color: 'white' },
-                                grid: { color: 'rgba(255,255,255,0.1)' }
-                            }
-                        }
-                    }
-                });
-
-            } catch (error) {
-                console.error('Error loading chart data:', error);
+function changeUserRole(userId) {
+    const user = Array.from(document.querySelectorAll('#usersTableBody tr')).find(row => 
+        row.innerHTML.includes(`deleteUser(${userId})`)
+    );
+    
+    const currentRole = user.querySelector('.bg-red-800') ? 'admin' : 'user';
+    const newRole = currentRole === 'admin' ? 'user' : 'admin';
+    
+    if (confirm(`Change user role from ${currentRole} to ${newRole}?`)) {
+        fetch(`/api/users/${userId}/role`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ role: newRole })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                showToast(data.error, 'error');
+            } else {
+                showToast(data.message);
+                loadUsers();
             }
+        })
+        .catch(error => {
+            console.error('Error changing user role:', error);
+            showToast('Error changing user role', 'error');
+        });
+    }
+}
+
+function deleteUser(userId) {
+    if (confirm('Are you sure you want to delete this user? This action cannot be undone.')) {
+        fetch(`/api/users/${userId}/delete`, { method: 'DELETE' })
+            .then(response => response.json())
+            .then(data => {
+                showToast(data.message);
+                loadUsers();
+            })
+            .catch(error => {
+                console.error('Error deleting user:', error);
+                showToast('Error deleting user', 'error');
+            });
+    }
+}
+
+// User form submission
+document.getElementById('userForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData.entries());
+    data.is_active = formData.has('is_active');
+    
+    const url = currentEditingUserId 
+        ? `/api/users/${currentEditingUserId}/update`
+        : '/api/users/add';
+    const method = currentEditingUserId ? 'PUT' : 'POST';
+    
+    fetch(url, {
+        method: method,
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.error) {
+            showToast(data.error, 'error');
+        } else {
+            showToast(data.message);
+            closeUserModal();
+            loadUsers();
         }
+    })
+    .catch(error => {
+        console.error('Error saving user:', error);
+        showToast('Error saving user', 'error');
+    });
+});
 
-        // Threat Monitoring data
-        async function loadThreatMonitoring() {
-            try {
-                const response = await fetch('/api/threats');
-                const data = await response.json();
-                const threats = data.threats || [];
+// Settings JavaScript (from settings.html)
+let currentApiKey = '';
 
-                // Live threats table
-                const liveTable = document.getElementById('live-threats-table');
-                if (liveTable) {
-                    liveTable.innerHTML = '';
-                    threats.slice(0, 15).forEach(t => {
-                        const row = `
-                            <tr class="border-b border-gray-700">
-                                <td class="py-2">${t.threat_name}</td>
-                                <td class="py-2 text-gray-300">${t.threat_type || '-'}</td>
-                                <td class="py-2">
-                                    <span class="px-2 py-1 rounded text-xs severity-${t.risk_level}">${t.risk_level}</span>
-                                </td>
-                                <td class="py-2 text-gray-300">${t.source_ip || '-'}</td>
-                                <td class="py-2 text-gray-400">${t.detected_time}</td>
-                            </tr>
-                        `;
-                        liveTable.innerHTML += row;
-                    });
-                }
+function loadProfile() {
+    fetch('/api/user/profile')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('settings-username').value = data.username;
+            document.getElementById('settings-email').value = data.email || '';
+            document.getElementById('settings-role').value = data.role;
+            document.getElementById('settings-created_at').value = data.created_at || 'N/A';
+            document.getElementById('settings-last_login').value = data.last_login || 'Never';
+        })
+        .catch(error => {
+            console.error('Error loading profile:', error);
+        });
+}
 
-                // Suspicious IP detection (group by IP)
-                const suspiciousTable = document.getElementById('suspicious-ip-table');
-                if (suspiciousTable) {
-                    const ipMap = {};
-                    threats.forEach(t => {
-                        if (!t.source_ip) return;
-                        if (!ipMap[t.source_ip]) {
-                            ipMap[t.source_ip] = { count: 0, lastSeen: t.detected_time };
-                        }
-                        ipMap[t.source_ip].count += 1;
-                        ipMap[t.source_ip].lastSeen = t.detected_time;
-                    });
+function loadPreferences() {
+    fetch('/api/user/preferences')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('theme').value = data.theme;
+            document.getElementById('language').value = data.language;
+            document.getElementById('timezone').value = data.timezone;
+            document.getElementById('notifications_enabled').checked = data.notifications_enabled;
+        })
+        .catch(error => {
+            console.error('Error loading preferences:', error);
+        });
+}
 
-                    const suspicious = Object.entries(ipMap)
-                        .filter(([, info]) => info.count >= 2)
-                        .sort((a, b) => b[1].count - a[1].count);
-
-                    suspiciousTable.innerHTML = '';
-                    suspicious.forEach(([ip, info]) => {
-                        const row = `
-                            <tr class="border-b border-gray-700">
-                                <td class="py-2">${ip}</td>
-                                <td class="py-2">${info.count}</td>
-                                <td class="py-2 text-gray-400">${info.lastSeen}</td>
-                            </tr>
-                        `;
-                        suspiciousTable.innerHTML += row;
-                    });
-                }
-
-                // Malware detection status
-                const malwareContainer = document.getElementById('malware-status');
-                if (malwareContainer) {
-                    const byType = {};
-                    threats.forEach(t => {
-                        const key = t.threat_type || 'Unknown';
-                        if (!byType[key]) byType[key] = 0;
-                        byType[key] += 1;
-                    });
-                    malwareContainer.innerHTML = '';
-                    Object.entries(byType).forEach(([type, count]) => {
-                        const card = `
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="text-sm font-medium">${type}</p>
-                                    <p class="text-xs text-gray-400">Detected instances</p>
-                                </div>
-                                <span class="px-2 py-1 rounded text-xs bg-purple-600">${count}</span>
-                            </div>
-                        `;
-                        malwareContainer.innerHTML += card;
-                    });
-                }
-
-                // Simple mocked real-time monitoring events
-                const realtimeTable = document.getElementById('realtime-monitoring-table');
-                if (realtimeTable) {
-                    const now = new Date();
-                    const events = [
-                        { event: 'Firewall rule update', status: 'Applied' },
-                        { event: 'Anomaly scan', status: 'Completed' },
-                        { event: 'Threat intelligence sync', status: 'In progress' }
-                    ];
-                    realtimeTable.innerHTML = '';
-                    events.forEach((e, idx) => {
-                        const time = new Date(now.getTime() - idx * 60000).toISOString().slice(11, 19);
-                        const row = `
-                            <tr class="border-b border-gray-700">
-                                <td class="py-2 text-gray-400">${time}</td>
-                                <td class="py-2">${e.event}</td>
-                                <td class="py-2 text-green-400">${e.status}</td>
-                            </tr>
-                        `;
-                        realtimeTable.innerHTML += row;
-                    });
-                }
-            } catch (error) {
-                console.error('Error loading threat monitoring data:', error);
+function loadApiKeys() {
+    fetch('/api/api-keys')
+        .then(response => response.json())
+        .then(data => {
+            const container = document.getElementById('apiKeysList');
+            container.innerHTML = '';
+            
+            if (data.api_keys.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-sm">No API keys found</p>';
+                return;
             }
+            
+            data.api_keys.forEach(key => {
+                const keyElement = document.createElement('div');
+                keyElement.className = 'bg-gray-700 p-3 rounded-md';
+                keyElement.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <div class="font-medium text-white">${key.key_name}</div>
+                            <div class="text-xs text-gray-400 font-mono mt-1">${key.api_key}</div>
+                            <div class="text-xs text-gray-400 mt-1">Created: ${key.created_at}</div>
+                            ${key.expires_at ? `<div class="text-xs text-yellow-400 mt-1">Expires: ${key.expires_at}</div>` : ''}
+                            ${key.last_used ? `<div class="text-xs text-gray-400 mt-1">Last used: ${key.last_used}</div>` : ''}
+                        </div>
+                        <div class="flex space-x-2 ml-3">
+                            <button onclick="toggleApiKey(${key.id})" class="text-${key.is_active ? 'yellow' : 'green'}-400 hover:text-${key.is_active ? 'yellow' : 'green'}-300">
+                                <i class="fas fa-${key.is_active ? 'pause' : 'play'}"></i>
+                            </button>
+                            <button onclick="deleteApiKey(${key.id})" class="text-red-400 hover:text-red-300">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(keyElement);
+            });
+        })
+        .catch(error => {
+            console.error('Error loading API keys:', error);
+        });
+}
+
+function openAddKeyModal() {
+    document.getElementById('apiKeyModal').classList.remove('hidden');
+}
+
+function closeApiKeyModal() {
+    document.getElementById('apiKeyModal').classList.add('hidden');
+    document.getElementById('apiKeyForm').reset();
+}
+
+function closeNewKeyModal() {
+    document.getElementById('newKeyModal').classList.add('hidden');
+    currentApiKey = '';
+    loadApiKeys();
+}
+
+function copyApiKey() {
+    navigator.clipboard.writeText(currentApiKey).then(() => {
+        showToast('API key copied to clipboard');
+    });
+}
+
+function toggleApiKey(keyId) {
+    fetch(`/api/settings/api-keys/${keyId}/toggle`, { method: 'POST' })
+        .then(response => response.json())
+        .then(data => {
+            showToast(data.message);
+            loadApiKeys();
+        })
+        .catch(error => {
+            console.error('Error toggling API key:', error);
+            showToast('Error toggling API key', 'error');
+        });
+}
+
+function deleteApiKey(keyId) {
+    if (confirm('Are you sure you want to delete this API key?')) {
+        fetch(`/api/settings/api-keys/${keyId}`, { method: 'DELETE' })
+            .then(response => response.json())
+            .then(data => {
+                showToast(data.message);
+                loadApiKeys();
+            })
+            .catch(error => {
+                console.error('Error deleting API key:', error);
+                showToast('Error deleting API key', 'error');
+            });
+    }
+}
+
+// Settings form submissions
+document.getElementById('profileForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const data = {
+        email: document.getElementById('settings-email').value
+    };
+    
+    fetch('/api/user/profile', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.error) {
+            showToast(data.error, 'error');
+        } else {
+            showToast(data.message);
         }
+    })
+    .catch(error => {
+        console.error('Error updating profile:', error);
+        showToast('Error updating profile', 'error');
+    });
+});
 
-        // Alerts data
-        async function loadAlerts() {
-            try {
-                const response = await fetch('/api/alerts');
-                const data = await response.json();
-                window.__allAlerts = data.alerts || [];
-                renderAlertsTable();
-            } catch (error) {
-                console.error('Error loading alerts:', error);
-            }
+document.getElementById('passwordForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const newPassword = document.getElementById('new_password').value;
+    const confirmPassword = document.getElementById('confirm_password').value;
+    
+    if (newPassword !== confirmPassword) {
+        showToast('Passwords do not match', 'error');
+        return;
+    }
+    
+    const data = {
+        current_password: document.getElementById('current_password').value,
+        new_password: newPassword
+    };
+    
+    fetch('/api/user/change-password', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.error) {
+            showToast(data.error, 'error');
+        } else {
+            showToast(data.message);
+            e.target.reset();
         }
+    })
+    .catch(error => {
+        console.error('Error changing password:', error);
+        showToast('Error changing password', 'error');
+    });
+});
 
-        function renderAlertsTable() {
-            const table = document.getElementById('alerts-table');
-            if (!table || !window.__allAlerts) return;
+document.getElementById('preferencesForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData.entries());
+    data.notifications_enabled = formData.has('notifications_enabled');
+    
+    fetch('/api/settings/preferences', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.error) {
+            showToast(data.error, 'error');
+        } else {
+            showToast(data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error saving preferences:', error);
+        showToast('Error saving preferences', 'error');
+    });
+});
 
-            const filter = (document.getElementById('alert-severity-filter') || {}).value || 'all';
-            const alerts = window.__allAlerts.filter(a => filter === 'all' || a.severity === filter);
+document.getElementById('apiKeyForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(e.target);
+    const permissions = Array.from(formData.getAll('permissions'));
+    
+    const data = {
+        key_name: formData.get('key_name'),
+        permissions: permissions,
+        expires_days: formData.get('expires_days') ? parseInt(formData.get('expires_days')) : null
+    };
+    
+    fetch('/api/api-keys', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.error) {
+            showToast(data.error, 'error');
+        } else {
+            currentApiKey = data.api_key;
+            document.getElementById('newApiKey').textContent = data.api_key;
+            closeApiKeyModal();
+            document.getElementById('newKeyModal').classList.remove('hidden');
+        }
+    })
+    .catch(error => {
+        console.error('Error creating API key:', error);
+        showToast('Error creating API key', 'error');
+    });
+});
 
-            table.innerHTML = '';
-            alerts.forEach(alert => {
+function showToast(message, type = 'success') {
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+    
+    toastMessage.textContent = message;
+    toast.firstElementChild.className = type === 'error' 
+        ? 'bg-red-600 text-white px-6 py-3 rounded-lg shadow-lg'
+        : 'bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg';
+    
+    toast.classList.remove('hidden');
+    setTimeout(() => {
+        toast.classList.add('hidden');
+    }, 3000);
+}
+
+// Missing functions for threats, alerts, and logs
+async function loadThreatMonitoring() {
+    try {
+        const response = await fetch('/api/threats');
+        const data = await response.json();
+        const threats = data.threats || [];
+
+        // Live threats table
+        const liveTable = document.getElementById('live-threats-table');
+        if (liveTable) {
+            liveTable.innerHTML = '';
+            threats.slice(0, 15).forEach(t => {
                 const row = `
                     <tr class="border-b border-gray-700">
-                        <td class="py-2">${alert.title}</td>
+                        <td class="py-2">${t.threat_name}</td>
+                        <td class="py-2 text-gray-300">${t.threat_type || '-'}</td>
                         <td class="py-2">
-                            <span class="px-2 py-1 rounded text-xs severity-${alert.severity}">${alert.severity}</span>
+                            <span class="px-2 py-1 rounded text-xs severity-${t.risk_level}">${t.risk_level}</span>
                         </td>
-                        <td class="py-2 text-gray-400">${alert.created_at}</td>
-                        <td class="py-2">
-                            <button data-alert-id="${alert.id}" class="resolve-alert text-xs bg-green-600 hover:bg-green-700 px-3 py-1 rounded-lg">
-                                Mark as resolved
-                            </button>
-                        </td>
+                        <td class="py-2 text-gray-300">${t.source_ip || '-'}</td>
+                        <td class="py-2 text-gray-400">${t.detected_time}</td>
                     </tr>
                 `;
-                table.innerHTML += row;
+                liveTable.innerHTML += row;
             });
         }
 
-        // Logs (full) data
-        async function loadFullLogs() {
-            try {
-                const response = await fetch('/api/logs');
-                const data = await response.json();
-                window.__allLogs = data.logs || [];
-                renderLogsTable();
-            } catch (error) {
-                console.error('Error loading logs:', error);
-            }
-        }
-
-        function renderLogsTable() {
-            const table = document.getElementById('logs-full-table');
-            if (!table || !window.__allLogs) return;
-
-            const searchInput = document.getElementById('logs-search');
-            const severityFilter = document.getElementById('logs-severity-filter');
-            const query = (searchInput && searchInput.value.toLowerCase()) || '';
-            const sev = (severityFilter && severityFilter.value) || 'all';
-
-            const logs = window.__allLogs.filter(log => {
-                const matchesSeverity = sev === 'all' || log.severity === sev;
-                const matchesQuery = !query ||
-                    log.event_type.toLowerCase().includes(query) ||
-                    (log.description && log.description.toLowerCase().includes(query)) ||
-                    (log.source_ip && log.source_ip.toLowerCase().includes(query));
-                return matchesSeverity && matchesQuery;
-            });
-
-            table.innerHTML = '';
-            logs.forEach(log => {
+        // Simple mocked real-time monitoring events
+        const realtimeTable = document.getElementById('realtime-monitoring-table');
+        if (realtimeTable) {
+            const now = new Date();
+            const events = [
+                { event: 'Firewall rule update', status: 'Applied' },
+                { event: 'Anomaly scan', status: 'Completed' },
+                { event: 'Threat intelligence sync', status: 'In progress' }
+            ];
+            realtimeTable.innerHTML = '';
+            events.forEach((e, idx) => {
+                const time = new Date(now.getTime() - idx * 60000).toISOString().slice(11, 19);
                 const row = `
                     <tr class="border-b border-gray-700">
-                        <td class="py-2">${log.event_type}</td>
+                        <td class="py-2 text-gray-400">${time}</td>
+                        <td class="py-2">${e.event}</td>
+                        <td class="py-2 text-green-400">${e.status}</td>
+                    </tr>
+                `;
+                realtimeTable.innerHTML += row;
+            });
+        }
+    } catch (error) {
+        console.error('Error loading threat monitoring data:', error);
+    }
+}
+
+async function loadAlerts() {
+    try {
+        const response = await fetch('/api/alerts');
+        const data = await response.json();
+        window.__allAlerts = data.alerts || [];
+        renderAlertsTable();
+    } catch (error) {
+        console.error('Error loading alerts:', error);
+    }
+}
+
+function renderAlertsTable() {
+    const table = document.getElementById('alerts-table');
+    if (!table || !window.__allAlerts) return;
+
+    const filter = (document.getElementById('alert-severity-filter') || {}).value || 'all';
+    const alerts = window.__allAlerts.filter(a => filter === 'all' || a.severity === filter);
+
+    table.innerHTML = '';
+    alerts.forEach(alert => {
+        const row = `
+            <tr class="border-b border-gray-700">
+                <td class="py-2">${alert.title}</td>
+                <td class="py-2">
+                    <span class="px-2 py-1 rounded text-xs severity-${alert.severity}">${alert.severity}</span>
+                </td>
+                <td class="py-2 text-gray-400">${alert.created_at}</td>
+                <td class="py-2">
+                    <button data-alert-id="${alert.id}" class="resolve-alert text-xs bg-green-600 hover:bg-green-700 px-3 py-1 rounded-lg">
+                        Mark as resolved
+                    </button>
+                </td>
+            </tr>
+        `;
+        table.innerHTML += row;
+    });
+}
+
+async function loadFullLogs() {
+    try {
+        const response = await fetch('/api/logs');
+        const data = await response.json();
+        window.__allLogs = data.logs || [];
+        renderLogsTable();
+    } catch (error) {
+        console.error('Error loading logs:', error);
+    }
+}
+
+function renderLogsTable() {
+    const table = document.getElementById('logs-full-table');
+    if (!table || !window.__allLogs) return;
+
+    const searchInput = document.getElementById('logs-search');
+    const severityFilter = document.getElementById('logs-severity-filter');
+    const query = (searchInput && searchInput.value.toLowerCase()) || '';
+    const sev = (severityFilter && severityFilter.value) || 'all';
+
+    const logs = window.__allLogs.filter(log => {
+        const matchesSeverity = sev === 'all' || log.severity === sev;
+        const matchesQuery = !query ||
+            log.event_type.toLowerCase().includes(query) ||
+            (log.description && log.description.toLowerCase().includes(query)) ||
+            (log.source_ip && log.source_ip.toLowerCase().includes(query));
+        return matchesSeverity && matchesQuery;
+    });
+
+    table.innerHTML = '';
+    logs.forEach(log => {
+        const row = `
+            <tr class="border-b border-gray-700">
+                <td class="py-2">${log.event_type}</td>
+                <td class="py-2">
+                    <span class="px-2 py-1 rounded text-xs severity-${log.severity}">${log.severity}</span>
+                </td>
+                <td class="py-2 text-gray-300">${log.description || '-'}</td>
+                <td class="py-2 text-gray-400">${log.timestamp}</td>
+                <td class="py-2 text-gray-300">${log.source_ip || '-'}</td>
+                <td class="py-2">
+                    <button onclick="viewLogDetails(${log.id})" class="text-blue-400 hover:text-blue-300 mr-2">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </td>
+            </tr>
+        `;
+        table.innerHTML += row;
+    });
+}
+
+function viewLogDetails(logId) {
+    alert('View log details for ID: ' + logId);
+}
+
+// Dashboard functions
+async function loadDashboardData() {
+    try {
+        const response = await fetch('/api/dashboard-data');
+        const data = await response.json();
+
+        // Update summary cards
+        document.getElementById('security-score').textContent = data.summary.security_score + '%';
+        document.getElementById('total-threats').textContent = data.summary.total_threats;
+        document.getElementById('active-alerts').textContent = data.summary.active_alerts;
+        document.getElementById('protected-servers').textContent = data.summary.protected_servers;
+
+        // Update threats table
+        const threatsTable = document.getElementById('threats-table');
+        if (threatsTable) {
+            threatsTable.innerHTML = '';
+            data.threats.forEach(threat => {
+                const row = `
+                    <tr class="border-b border-gray-700">
+                        <td class="py-2">${threat.name}</td>
+                        <td class="py-2">
+                            <span class="px-2 py-1 rounded text-xs severity-${threat.level}">${threat.level}</span>
+                        </td>
+                        <td class="py-2 text-gray-400">${threat.time}</td>
+                    </tr>
+                `;
+                threatsTable.innerHTML += row;
+            });
+        }
+
+        // Update logs table
+        const logsTable = document.getElementById('logs-table');
+        if (logsTable) {
+            logsTable.innerHTML = '';
+            data.logs.forEach(log => {
+                const row = `
+                    <tr class="border-b border-gray-700">
+                        <td class="py-2">${log.type}</td>
                         <td class="py-2">
                             <span class="px-2 py-1 rounded text-xs severity-${log.severity}">${log.severity}</span>
                         </td>
-                        <td class="py-2 text-gray-300">${log.description || '-'}</td>
                         <td class="py-2 text-gray-400">${log.timestamp}</td>
-                        <td class="py-2 text-gray-300">${log.source_ip || '-'}</td>
                     </tr>
                 `;
-                table.innerHTML += row;
+                logsTable.innerHTML += row;
             });
         }
 
-        // Simple UI-only users
-        function initUsersUI() {
-            const users = [
-                { username: 'admin', role: 'admin', status: 'Enabled' },
-                { username: 'analyst1', role: 'user', status: 'Enabled' },
-                { username: 'auditor', role: 'user', status: 'Disabled' }
-            ];
-            const table = document.getElementById('users-table');
-            if (table) {
-                table.innerHTML = '';
-                users.forEach(u => {
-                    const row = `
-                        <tr class="border-b border-gray-700">
-                            <td class="py-2">${u.username}</td>
-                            <td class="py-2 capitalize">${u.role}</td>
-                            <td class="py-2">${u.status}</td>
-                            <td class="py-2 text-xs text-gray-400">Enable / Disable / Delete</td>
-                        </tr>
-                    `;
-                    table.innerHTML += row;
-                });
-            }
-
-            const addUserForm = document.getElementById('add-user-form');
-            if (addUserForm) {
-                addUserForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    alert('This is a UI-only form. Hook it up to backend APIs to persist users.');
-                    this.reset();
-                });
-            }
-        }
-
-        // Settings UI
-        function initSettingsUI() {
-            // Theme toggle
-            const themeToggle = document.getElementById('theme-toggle');
-            const knob = document.getElementById('theme-toggle-knob');
-            if (themeToggle && knob) {
-                const applyTheme = (theme) => {
-                    if (theme === 'light') {
-                        document.body.classList.add('light-mode');
-                        knob.classList.add('translate-x-5');
-                    } else {
-                        document.body.classList.remove('light-mode');
-                        knob.classList.remove('translate-x-5');
-                    }
-                };
-
-                const stored = localStorage.getItem('theme') || 'dark';
-                applyTheme(stored);
-
-                themeToggle.addEventListener('click', () => {
-                    const current = document.body.classList.contains('light-mode') ? 'light' : 'dark';
-                    const next = current === 'light' ? 'dark' : 'light';
-                    localStorage.setItem('theme', next);
-                    applyTheme(next);
-                });
-            }
-
-            // Security feature chips
-            document.querySelectorAll('.feature-toggle').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const isEnabled = btn.textContent.trim() === 'Enabled';
-                    if (isEnabled) {
-                        btn.textContent = 'Disabled';
-                        btn.classList.remove('bg-green-600');
-                        btn.classList.add('bg-gray-600');
-                    } else {
-                        btn.textContent = 'Enabled';
-                        btn.classList.remove('bg-gray-600');
-                        btn.classList.add('bg-green-600');
-                    }
-                });
+        // Update system status
+        const systemStatus = document.getElementById('system-status');
+        if (systemStatus) {
+            systemStatus.innerHTML = '';
+            data.systems.forEach(system => {
+                const statusClass = `status-${system.status}`;
+                const card = `
+                    <div class="card-bg rounded-lg p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-medium">${system.name}</h4>
+                            <span class="px-2 py-1 rounded text-xs ${statusClass}">${system.status}</span>
+                        </div>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">CPU</span>
+                                <span>${system.cpu}%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Memory</span>
+                                <span>${system.memory}%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Disk</span>
+                                <span>${system.disk}%</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                systemStatus.innerHTML += card;
             });
         }
 
-        // Section navigation
-        function showSection(section) {
-            const sections = ['dashboard', 'threats', 'alerts', 'logs', 'users', 'settings'];
-            sections.forEach(name => {
-                const el = document.getElementById(`${name}-section`);
-                if (el) {
-                    if (name === section) {
-                        el.classList.remove('hidden');
-                    } else {
-                        el.classList.add('hidden');
+    } catch (error) {
+        console.error('Error loading dashboard data:', error);
+    }
+}
+
+async function loadChartData() {
+    try {
+        const response = await fetch('/api/chart-data');
+        const data = await response.json();
+
+        // Attacks Chart
+        const attacksCtx = document.getElementById('attacksChart');
+        if (attacksCtx) {
+            new Chart(attacksCtx.getContext('2d'), {
+                type: 'line',
+                data: data.attacks,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: { color: 'white' }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            ticks: { color: 'white' },
+                            grid: { color: 'rgba(255,255,255,0.1)' }
+                        },
+                        x: {
+                            ticks: { color: 'white' },
+                            grid: { color: 'rgba(255,255,255,0.1)' }
+                        }
                     }
                 }
             });
-
-            // Load data for each section when shown
-            if (section === 'dashboard') {
-                loadDashboardData();
-                loadChartData();
-            } else if (section === 'threats') {
-                loadThreatMonitoring();
-            } else if (section === 'alerts') {
-                loadAlerts();
-            } else if (section === 'logs') {
-                loadFullLogs();
-            } else if (section === 'users') {
-                initUsersUI();
-            } else if (section === 'settings') {
-                initSettingsUI();
-            }
         }
 
-        // Initialize dashboard + navigation
-        document.addEventListener('DOMContentLoaded', function() {
-            // Default section
-            showSection('dashboard');
-
-            // Refresh core dashboard every 30 seconds
-            setInterval(loadDashboardData, 30000);
-
-            // Navigation highlighting + section switch
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('bg-blue-600', 'text-white'));
-                    this.classList.add('bg-blue-600', 'text-white');
-
-                    const target = this.getAttribute('href').replace('#', '');
-                    if (target === 'dashboard') {
-                        showSection('dashboard');
-                    } else if (target === 'threats') {
-                        showSection('threats');
-                    } else if (target === 'alerts') {
-                        showSection('alerts');
-                    } else if (target === 'logs') {
-                        showSection('logs');
-                    } else if (target === 'users') {
-                        showSection('users');
-                    } else if (target === 'settings') {
-                        showSection('settings');
+        // Threat Types Chart
+        const threatTypesCtx = document.getElementById('threatTypesChart');
+        if (threatTypesCtx) {
+            new Chart(threatTypesCtx.getContext('2d'), {
+                type: 'doughnut',
+                data: data.threat_types,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: { color: 'white' }
+                        }
                     }
-                });
+                }
             });
+        }
 
-            // Filters
-            const alertFilter = document.getElementById('alert-severity-filter');
-            if (alertFilter) {
-                alertFilter.addEventListener('change', renderAlertsTable);
-            }
+        // System Health Chart
+        const systemHealthCtx = document.getElementById('systemHealthChart');
+        if (systemHealthCtx) {
+            new Chart(systemHealthCtx.getContext('2d'), {
+                type: 'bar',
+                data: data.system_health,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: { color: 'white' }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            ticks: { color: 'white' },
+                            grid: { color: 'rgba(255,255,255,0.1)' }
+                        },
+                        x: {
+                            ticks: { color: 'white' },
+                            grid: { color: 'rgba(255,255,255,0.1)' }
+                        }
+                    }
+                }
+            });
+        }
 
-            const logsSearch = document.getElementById('logs-search');
-            const logsSeverity = document.getElementById('logs-severity-filter');
-            if (logsSearch) logsSearch.addEventListener('input', renderLogsTable);
-            if (logsSeverity) logsSeverity.addEventListener('change', renderLogsTable);
-        });
-    </script>
+    } catch (error) {
+        console.error('Error loading chart data:', error);
+    }
+}
+
+// Initialize dashboard
+document.addEventListener('DOMContentLoaded', function() {
+    showSection('dashboard');
+    loadDashboardData();
+    loadChartData();
+});
+
+// Filters
+const alertFilter = document.getElementById('alert-severity-filter');
+if (alertFilter) {
+    alertFilter.addEventListener('change', renderAlertsTable);
+}
+
+const logsSearch = document.getElementById('logs-search');
+const logsSeverity = document.getElementById('logs-severity-filter');
+if (logsSearch) logsSearch.addEventListener('input', renderLogsTable);
+if (logsSeverity) logsSeverity.addEventListener('change', renderLogsTable);
+
+</script>
 </body>
 </html>

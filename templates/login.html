@@ -28,6 +28,7 @@
         </div>
 
         <form method="POST" class="space-y-6">
+            {{ form.hidden_tag() }}
             <div>
                 <label for="username" class="block text-sm font-medium text-gray-300 mb-2">
                     Username
@@ -37,7 +38,8 @@
                         <i class="fas fa-user text-gray-500"></i>
                     </div>
                     <input type="text" id="username" name="username" required
-                           class="block w-full pl-10 pr-3 py-2 border border-gray-600 rounded-md bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                           class="block w-full pl-10 pr-3 py-2 border border-gray-600 rounded-md bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                           value="{{ form.username.data or '' }}">
                 </div>
             </div>
 
@@ -57,7 +59,7 @@
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% if messages %}
                     {% for category, message in messages %}
-                        <div class="text-red-400 text-sm text-center">
+                        <div class="{% if category == 'error' %}text-red-400{% else %}text-green-400{% endif %} text-sm text-center">
                             {{ message }}
                         </div>
                     {% endfor %}

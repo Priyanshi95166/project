@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Cloud Security</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <style>
+        .bg-security-gradient {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-security-gradient min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-gray-900 border-b border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="{{ url_for('dashboard') }}" class="flex-shrink-0">
+                        <i class="fas fa-shield-alt text-blue-500 text-2xl"></i>
+                    </a>
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="{{ url_for('dashboard') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">
+                            <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                        </a>
+                        {% if current_user.role == 'admin' %}
+                        <a href="{{ url_for('users_page') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">
+                            <i class="fas fa-users mr-2"></i>Users
+                        </a>
+                        {% endif %}
+                        <a href="{{ url_for('settings_page') }}" class="bg-gray-900 text-white px-3 py-2 rounded-md text-sm font-medium">
+                            <i class="fas fa-cog mr-2"></i>Settings
+                        </a>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <span class="text-gray-300 mr-4">{{ current_user.username }}</span>
+                    <a href="{{ url_for('logout') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-white mb-2">Settings</h1>
+            <p class="text-gray-400">Manage your profile, preferences, and API keys</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Profile Settings -->
+            <div class="lg:col-span-2">
+                <div class="glass-effect rounded-lg p-6">
+                    <h2 class="text-xl font-semibold text-white mb-4">
+                        <i class="fas fa-user mr-2"></i>Profile Settings
+                    </h2>
+                    
+                    <form id="profileForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Username</label>
+                            <input type="text" id="username" readonly
+                                   class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-gray-400">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                            <input type="email" id="email" name="email"
+                                   class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Role</label>
+                            <input type="text" id="role" readonly
+                                   class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-gray-400">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Member Since</label>
+                            <input type="text" id="created_at" readonly
+                                   class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-gray-400">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Last Login</label>
+                            <input type="text" id="last_login" readonly
+                                   class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-gray-400">
+                        </div>
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition duration-150">
+                            <i class="fas fa-save mr-2"></i>Update Profile
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Password Change -->
+                <div class="glass-effect rounded-lg p-6 mt-6">
+                    <h2 class="text-xl font-semibold text-white mb-4">
+                        <i class="fas fa-lock mr-2"></i>Change Password
+                    </h2>
+                    
+                    <form id="passwordForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Current Password</label>
+                            <input type="password" id="current_password" name="current_password" required
+                                   class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">New Password</label>
+                            <input type="password" id="new_password" name="new_password" required
+                                   class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <p class="text-xs text-gray-400 mt-1">Min 8 chars, uppercase, lowercase, digit, special char</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Confirm New Password</label>
+                            <input type="password" id="confirm_password" name="confirm_password" required
+                                   class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition duration-150">
+                            <i class="fas fa-key mr-2"></i>Change Password
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Preferences -->
+                <div class="glass-effect rounded-lg p-6 mt-6">
+                    <h2 class="text-xl font-semibold text-white mb-4">
+                        <i class="fas fa-palette mr-2"></i>Preferences
+                    </h2>
+                    
+                    <form id="preferencesForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Theme</label>
+                            <select id="theme" name="theme" class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Language</label>
+                            <select id="language" name="language" class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="en">English</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Timezone</label>
+                            <select id="timezone" name="timezone" class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="UTC">UTC</option>
+                                <option value="America/New_York">Eastern Time</option>
+                                <option value="America/Chicago">Central Time</option>
+                                <option value="America/Denver">Mountain Time</option>
+                                <option value="America/Los_Angeles">Pacific Time</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="flex items-center text-gray-300">
+                                <input type="checkbox" id="notifications_enabled" name="notifications_enabled" class="mr-2">
+                                <span class="text-sm">Enable email notifications</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition duration-150">
+                            <i class="fas fa-save mr-2"></i>Save Preferences
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Notification Settings -->
+            <div class="glass-effect rounded-lg p-6 mt-6">
+                <h2 class="text-xl font-semibold text-white mb-4">
+                    <i class="fas fa-bell mr-2"></i>Notification Preferences
+                </h2>
+                
+                <form id="notificationsForm" class="space-y-4">
+                    <div>
+                        <label class="flex items-center text-gray-300">
+                            <input type="checkbox" id="email_notifications" name="email_notifications" class="mr-2">
+                            <span class="text-sm">Email notifications</span>
+                        </label>
+                    </div>
+                    <div>
+                        <label class="flex items-center text-gray-300">
+                            <input type="checkbox" id="sms_alerts" name="sms_alerts" class="mr-2">
+                            <span class="text-sm">SMS alerts</span>
+                        </label>
+                    </div>
+                    <div>
+                        <label class="flex items-center text-gray-300">
+                            <input type="checkbox" id="weekly_summary" name="weekly_summary" class="mr-2">
+                            <span class="text-sm">Weekly security summary</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition duration-150">
+                        <i class="fas fa-save mr-2"></i>Save Notifications
+                    </button>
+                </form>
+            </div>
+
+            <!-- Theme Settings -->
+            <div class="glass-effect rounded-lg p-6 mt-6">
+                <h2 class="text-xl font-semibold text-white mb-4">
+                    <i class="fas fa-palette mr-2"></i>Appearance
+                </h2>
+                
+                <form id="themeForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Theme</label>
+                        <select id="theme_selector" name="theme" class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Primary Color</label>
+                        <input type="color" id="primary_color" name="primary_color" value="#3b82f6" class="w-full h-10 border border-gray-600 rounded-md bg-gray-700">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Sidebar Color</label>
+                        <input type="color" id="sidebar_color" name="sidebar_color" value="#1f2937" class="w-full h-10 border border-gray-600 rounded-md bg-gray-700">
+                    </div>
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition duration-150">
+                        <i class="fas fa-save mr-2"></i>Save Theme
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- API Keys -->
+        <div class="lg:col-span-1">
+            <div class="glass-effect rounded-lg p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-semibold text-white">
+                        <i class="fas fa-key mr-2"></i>API Keys
+                    </h2>
+                    <button onclick="openAddKeyModal()" class="text-blue-400 hover:text-blue-300">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                    
+                    <div id="apiKeysList" class="space-y-3">
+                        <!-- API keys will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add API Key Modal -->
+    <div id="apiKeyModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-gray-800">
+            <div class="mt-3">
+                <h3 class="text-lg leading-6 font-medium text-white mb-4">Generate New API Key</h3>
+                <form id="apiKeyForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Key Name</label>
+                        <input type="text" id="key_name" name="key_name" required
+                               class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Expires In (days)</label>
+                        <input type="number" id="expires_days" name="expires_days" min="1" max="365"
+                               class="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <p class="text-xs text-gray-400 mt-1">Leave empty for no expiration</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Permissions</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center text-gray-300">
+                                <input type="checkbox" name="permissions" value="read" checked class="mr-2">
+                                <span class="text-sm">Read Access</span>
+                            </label>
+                            <label class="flex items-center text-gray-300">
+                                <input type="checkbox" name="permissions" value="write" class="mr-2">
+                                <span class="text-sm">Write Access</span>
+                            </label>
+                            <label class="flex items-center text-gray-300">
+                                <input type="checkbox" name="permissions" value="admin" class="mr-2">
+                                <span class="text-sm">Admin Access</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="flex justify-end space-x-3 pt-4">
+                        <button type="button" onclick="closeApiKeyModal()" class="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+                            Generate Key
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- New API Key Display Modal -->
+    <div id="newKeyModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-gray-800">
+            <div class="mt-3">
+                <h3 class="text-lg leading-6 font-medium text-white mb-4">API Key Generated</h3>
+                <div class="bg-gray-700 p-3 rounded-md">
+                    <p class="text-sm text-gray-300 mb-2">Copy this key now. It won't be shown again:</p>
+                    <div class="bg-gray-900 p-2 rounded font-mono text-sm text-green-400 break-all" id="newApiKey"></div>
+                </div>
+                <div class="flex justify-end mt-4">
+                    <button onclick="copyApiKey()" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 mr-2">
+                        <i class="fas fa-copy mr-2"></i>Copy
+                    </button>
+                    <button onclick="closeNewKeyModal()" class="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 hidden">
+        <div class="bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg">
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script>
+        let currentApiKey = '';
+
+        // Load data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProfile();
+            loadPreferences();
+            loadNotifications();
+            loadTheme();
+            loadApiKeys();
+        });
+
+        function loadProfile() {
+            fetch('/api/user/profile')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('username').value = data.username;
+                    document.getElementById('email').value = data.email || '';
+                    document.getElementById('role').value = data.role;
+                    document.getElementById('created_at').value = data.created_at || 'N/A';
+                    document.getElementById('last_login').value = data.last_login || 'Never';
+                })
+                .catch(error => {
+                    console.error('Error loading profile:', error);
+                });
+        }
+
+        function loadPreferences() {
+            fetch('/api/user/preferences')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('theme').value = data.theme;
+                    document.getElementById('language').value = data.language;
+                    document.getElementById('timezone').value = data.timezone;
+                    document.getElementById('notifications_enabled').checked = data.notifications_enabled;
+                })
+                .catch(error => {
+                    console.error('Error loading preferences:', error);
+                });
+        }
+
+        function loadNotifications() {
+            fetch('/api/user/notifications')
+                .then(response => response.json())
+                .then(data => {
+                    // Update notification preferences UI
+                    const emailNotif = document.getElementById('email_notifications');
+                    if (emailNotif) emailNotif.checked = data.email_notifications;
+                    
+                    const smsAlerts = document.getElementById('sms_alerts');
+                    if (smsAlerts) smsAlerts.checked = data.sms_alerts;
+                    
+                    const weeklySummary = document.getElementById('weekly_summary');
+                    if (weeklySummary) weeklySummary.checked = data.weekly_summary;
+                })
+                .catch(error => {
+                    console.error('Error loading notifications:', error);
+                });
+        }
+
+        function loadTheme() {
+            fetch('/api/settings/theme')
+                .then(response => response.json())
+                .then(data => {
+                    // Apply theme to page
+                    if (data.theme === 'dark') {
+                        document.body.classList.add('dark-theme');
+                    }
+                    
+                    // Update theme selector
+                    const themeSelect = document.getElementById('theme_selector');
+                    if (themeSelect) themeSelect.value = data.theme;
+                })
+                .catch(error => {
+                    console.error('Error loading theme:', error);
+                });
+        }
+
+        function loadApiKeys() {
+            fetch('/api/api-keys')
+                .then(response => response.json())
+                .then(data => {
+                    const container = document.getElementById('apiKeysList');
+                    container.innerHTML = '';
+                    
+                    if (data.api_keys.length === 0) {
+                        container.innerHTML = '<p class="text-gray-400 text-sm">No API keys found</p>';
+                        return;
+                    }
+                    
+                    data.api_keys.forEach(key => {
+                        const keyElement = document.createElement('div');
+                        keyElement.className = 'bg-gray-700 p-3 rounded-md';
+                        keyElement.innerHTML = `
+                            <div class="flex justify-between items-start">
+                                <div class="flex-1">
+                                    <div class="font-medium text-white">${key.key_name}</div>
+                                    <div class="text-xs text-gray-400 font-mono mt-1">${key.api_key}</div>
+                                    <div class="text-xs text-gray-400 mt-1">Created: ${key.created_at}</div>
+                                    ${key.expires_at ? `<div class="text-xs text-yellow-400 mt-1">Expires: ${key.expires_at}</div>` : ''}
+                                    ${key.last_used ? `<div class="text-xs text-gray-400 mt-1">Last used: ${key.last_used}</div>` : ''}
+                                </div>
+                                <div class="flex space-x-2 ml-3">
+                                    <button onclick="toggleApiKey(${key.id})" class="text-${key.is_active ? 'yellow' : 'green'}-400 hover:text-${key.is_active ? 'yellow' : 'green'}-300">
+                                        <i class="fas fa-${key.is_active ? 'pause' : 'play'}"></i>
+                                    </button>
+                                    <button onclick="deleteApiKey(${key.id})" class="text-red-400 hover:text-red-300">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                        container.appendChild(keyElement);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error loading API keys:', error);
+                });
+        }
+
+        function openAddKeyModal() {
+            document.getElementById('apiKeyModal').classList.remove('hidden');
+        }
+
+        function closeApiKeyModal() {
+            document.getElementById('apiKeyModal').classList.add('hidden');
+            document.getElementById('apiKeyForm').reset();
+        }
+
+        function closeNewKeyModal() {
+            document.getElementById('newKeyModal').classList.add('hidden');
+            currentApiKey = '';
+            loadApiKeys();
+        }
+
+        function copyApiKey() {
+            navigator.clipboard.writeText(currentApiKey).then(() => {
+                showToast('API key copied to clipboard');
+            });
+        }
+
+        function toggleApiKey(keyId) {
+            fetch(`/api/settings/api-keys/${keyId}/toggle`, { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    showToast(data.message);
+                    loadApiKeys();
+                })
+                .catch(error => {
+                    console.error('Error toggling API key:', error);
+                    showToast('Error toggling API key', 'error');
+                });
+        }
+
+        function deleteApiKey(keyId) {
+            if (confirm('Are you sure you want to delete this API key?')) {
+                fetch(`/api/settings/api-keys/${keyId}`, { method: 'DELETE' })
+                    .then(response => response.json())
+                    .then(data => {
+                        showToast(data.message);
+                        loadApiKeys();
+                    })
+                    .catch(error => {
+                        console.error('Error deleting API key:', error);
+                        showToast('Error deleting API key', 'error');
+                    });
+            }
+        }
+
+        // Form submissions
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = {
+                email: document.getElementById('email').value
+            };
+            
+            fetch('/api/user/profile', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    showToast(data.error, 'error');
+                } else {
+                    showToast(data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error updating profile:', error);
+                showToast('Error updating profile', 'error');
+            });
+        });
+
+        document.getElementById('passwordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newPassword = document.getElementById('new_password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+            
+            if (newPassword !== confirmPassword) {
+                showToast('Passwords do not match', 'error');
+                return;
+            }
+            
+            const data = {
+                current_password: document.getElementById('current_password').value,
+                new_password: newPassword
+            };
+            
+            fetch('/api/user/change-password', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    showToast(data.error, 'error');
+                } else {
+                    showToast(data.message);
+                    e.target.reset();
+                }
+            })
+            .catch(error => {
+                console.error('Error changing password:', error);
+                showToast('Error changing password', 'error');
+            });
+        });
+
+        document.getElementById('preferencesForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            data.notifications_enabled = formData.has('notifications_enabled');
+            
+            fetch('/api/settings/preferences', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    showToast(data.error, 'error');
+                } else {
+                    showToast(data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error saving preferences:', error);
+                showToast('Error saving preferences', 'error');
+            });
+        });
+
+        document.getElementById('apiKeyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const permissions = Array.from(formData.getAll('permissions'));
+            
+            const data = {
+                key_name: formData.get('key_name'),
+                permissions: permissions,
+                expires_days: formData.get('expires_days') ? parseInt(formData.get('expires_days')) : null
+            };
+            
+            fetch('/api/api-keys', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    showToast(data.error, 'error');
+                } else {
+                    currentApiKey = data.api_key;
+                    document.getElementById('newApiKey').textContent = data.api_key;
+                    closeApiKeyModal();
+                    document.getElementById('newKeyModal').classList.remove('hidden');
+                }
+            })
+            .catch(error => {
+                console.error('Error creating API key:', error);
+                showToast('Error creating API key', 'error');
+            });
+        });
+
+        // Notification preferences form handler
+        document.getElementById('notificationsForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const data = {
+                email_notifications: document.getElementById('email_notifications')?.checked || false,
+                sms_alerts: document.getElementById('sms_alerts')?.checked || false,
+                weekly_summary: document.getElementById('weekly_summary')?.checked || false
+            };
+            
+            fetch('/api/settings/notifications', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    showToast(data.error, 'error');
+                } else {
+                    showToast(data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error saving notifications:', error);
+                showToast('Error saving notifications', 'error');
+            });
+        });
+
+        // Theme settings form handler
+        document.getElementById('themeForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const data = {
+                theme: document.getElementById('theme_selector')?.value || 'light'
+            };
+            
+            fetch('/api/settings/theme', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    showToast(data.error, 'error');
+                } else {
+                    showToast(data.message);
+                    // Apply theme immediately
+                    if (data.theme === 'dark') {
+                        document.body.classList.add('dark-theme');
+                    } else {
+                        document.body.classList.remove('dark-theme');
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error saving theme:', error);
+                showToast('Error saving theme', 'error');
+            });
+        });
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.firstElementChild.className = type === 'error' 
+                ? 'bg-red-600 text-white px-6 py-3 rounded-lg shadow-lg'
+                : 'bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg';
+            
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
